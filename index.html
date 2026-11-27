@@ -17,7 +17,15 @@ nav{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:1rem
 @media(max-width:420px){body{font-size:16px}main{padding:.75rem}section{padding:1rem}th,td{padding:.55rem .2rem}nav a{padding:.45rem .65rem}}
 @media print{header{background:white;color:black}small{color:black;background:white}nav{display:none}section{break-inside:avoid}body{font-size:12px}footer::after{display:none}}
 h3{font-family:Georgia,serif;font-size:1.25rem;margin:1.45rem 0 .5rem}ol{padding-left:1.4rem}ol li::marker{color:var(--burgundy);font-weight:bold}.reference{font-size:.86rem}.reference a{color:var(--burgundy)}
-</style></head><body><header><div><small>December 5, 2026 · Natick, MA</small><h1>New England Pan-Orthodox Chess Tournament</h1><p>St. Mark’s Coptic Orthodox Church • Player guide</p><div class="stats"><div><strong>5</strong> rounds</div><div><strong>15+0</strong> rapid</div><div><strong>10 min</strong> grace period</div></div><nav><a href="#schedule">Schedule</a><a href="#format">Format</a><a href="#basics">Playing rules</a><a href="#playoffs">Tiebreakers</a></nav></div></header><main>
+
+/* Accessible tab navigation; all sections remain readable without JavaScript. */
+#guide-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:1px solid var(--gold);border-radius:8px;overflow:hidden;margin:1.25rem auto 0;background:var(--paper);text-align:center}
+#guide-tabs a{background:transparent;color:var(--ink);border:0;border-radius:0;border-right:1px solid var(--gold);padding:.85rem .35rem;display:flex;justify-content:center;align-items:center;min-height:48px}
+#guide-tabs a:last-child{border-right:0}#guide-tabs a[aria-selected="true"]{background:var(--ink);color:var(--paper);box-shadow:inset 0 -4px var(--gold)}#guide-tabs a:hover:not([aria-selected="true"]){background:#f5ead0;color:var(--ink)}
+#guide-tabs a:focus-visible{outline-offset:-4px}section[hidden]{display:none}main{min-height:240px}
+@media(max-width:420px){#guide-tabs a{font-size:.75rem;padding:.7rem .2rem}}
+@media print{#guide-tabs{display:none}section[hidden]{display:block}main{min-height:0}}
+</style></head><body><header><div><small>December 5, 2026 · Natick, MA</small><h1>New England Pan-Orthodox Chess Tournament</h1><p>St. Mark’s Coptic Orthodox Church • Player guide</p><div class="stats"><div><strong>5</strong> rounds</div><div><strong>15+0</strong> rapid</div><div><strong>10 min</strong> grace period</div></div><nav aria-label="Tournament guide sections" id="guide-tabs"><a href="#schedule">Schedule</a><a href="#format">Format</a><a href="#basics">Playing rules</a><a href="#playoffs">Tiebreakers</a></nav></div></header><main>
 <section id="schedule"><h2>Round schedule</h2><p>All times are local (Eastern Time). Check-in is 10–11 AM.</p><table><thead><tr><th>Round</th><th>Start</th><th>Forfeit at</th></tr></thead><tbody><tr><td>Round 1</td><td>11:00 AM</td><td>11:10 AM</td></tr><tr><td>Round 2</td><td>11:45 AM</td><td>11:55 AM</td></tr><tr><td>Round 3</td><td>12:30 PM</td><td>12:40 PM</td></tr><tr><td>Round 4</td><td>1:15 PM</td><td>1:25 PM</td></tr><tr><td>Round 5</td><td>2:00 PM</td><td>2:10 PM</td></tr><tr><td>Playoff*</td><td>2:45 PM</td><td>2:55 PM</td></tr></tbody></table><p>*Only if needed. Awards follow the final games.</p><aside><strong>Arrive before the deadline.</strong> If you arrive 10 minutes late, you forfeit. Games started within the grace period retain the full time control. For blitz playoffs the deadline applies to playoff check-in, not individual games.</aside></section>
 <section id="format"><h2>How the tournament works</h2><ul><li><strong>Swiss format:</strong> everyone plays five rounds; a loss does not eliminate you. You are generally paired with someone near your score.</li><li><strong>15+0 rapid:</strong> each player has 15 minutes for the entire game, with no extra time per move.</li><li><strong>Scoring:</strong> a win earns 1 point, a draw ½ point, and a loss 0 points.</li><li>Before each round, check your opponent, color, board number and room assignment. Report your result to the organizer after your game.</li></ul><p>This is an unrated community tournament.</p></section>
 <section id="basics"><h2>Your first tournament</h2><p>Never used a chess clock? No problem. Ask an organizer for a demonstration before Round 1.</p>
@@ -27,4 +35,37 @@ h3{font-family:Georgia,serif;font-size:1.25rem;margin:1.45rem 0 .5rem}ol{padding
 <aside><strong>Be a good sport.</strong> Welcome your opponent, play fairly, and respect the organizer’s decisions. If you need to leave early or miss a round, tell the organizer before pairings are made.</aside>
 <p class="reference">For reference: <a href="https://handbook.fide.com/chapter/e012023">FIDE Laws of Chess</a>. Our published schedule and playoff rules are specific to this unrated event.</p></section>
 <section id="playoffs"><h2>How we determine the winner</h2><p>The player with the most points after five rounds wins. If first place is tied:</p><ul><li><strong>2 players:</strong> one 15+0 rapid game. Reverse colors if they met earlier; otherwise assign colors randomly.</li><li><strong>3 players:</strong> a 5+0 blitz round-robin. Each player plays both others, once as White and once as Black.</li><li><strong>4 or more players:</strong> the top two by Buchholz play one 15+0 rapid game, using the same color rules.</li></ul><aside><strong>Still tied after the playoff?</strong> The higher original Swiss Buchholz score wins the tie. In a two-player playoff, the lower-ranked player must win outright; a draw favors the higher-ranked player.</aside><p>For other placements, use Buchholz, except where playoff results determine the order. If Buchholz is equal, compare Sonneborn–Berger (results against stronger opponents), then Buchholz Cut 1. This same order is used whenever players must be ranked by Buchholz, including playoff qualification and remaining playoff ties.</p><details><summary><strong>What does Buchholz mean?</strong></summary><p>Buchholz adds up the final scores of your opponents, rewarding stronger opposition. Sonneborn–Berger adds the final scores of opponents you beat and half the final scores of opponents you drew. Buchholz Cut 1 excludes your lowest opponent score.</p></details></section>
-</main><footer>New England Pan-Orthodox Chess Tournament</footer></body></html>
+</main><footer>New England Pan-Orthodox Chess Tournament</footer><script>
+(()=> {
+ const nav=document.querySelector('#guide-tabs');
+ const tabs=[...nav.querySelectorAll('a')];
+ const panels=tabs.map(tab=>document.querySelector(tab.getAttribute('href')));
+ nav.setAttribute('role','tablist');
+ tabs.forEach((tab,i)=>{
+  tab.id='tab-'+panels[i].id;
+  tab.setAttribute('role','tab');
+  tab.setAttribute('aria-controls',panels[i].id);
+  panels[i].setAttribute('role','tabpanel');
+  panels[i].setAttribute('aria-labelledby',tab.id);
+ });
+ function activate(index,updateHash=false,focus=false){
+  tabs.forEach((tab,i)=>{
+   const selected=i===index;
+   tab.setAttribute('aria-selected',String(selected));
+   tab.tabIndex=selected?0:-1;
+   panels[i].hidden=!selected;
+  });
+  if(updateHash)history.pushState(null,'',tabs[index].getAttribute('href'));
+  if(focus)tabs[index].focus();
+ }
+ function fromHash(){const index=tabs.findIndex(t=>t.getAttribute('href')===location.hash);activate(index<0?0:index)}
+ tabs.forEach((tab,i)=>{
+  tab.addEventListener('click',event=>{if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();activate(i,true)});
+  tab.addEventListener('keydown',event=>{
+   const keys={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1};
+   if(!(event.key in keys))return;event.preventDefault();activate(keys[event.key],true,true);
+  });
+ });
+ window.addEventListener('hashchange',fromHash);window.addEventListener('popstate',fromHash);fromHash();
+})();
+</script></body></html>
