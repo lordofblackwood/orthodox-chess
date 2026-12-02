@@ -20,14 +20,55 @@ function render(){
  $('standing-rows').replaceChildren();
  for(const p of standings)row($('standing-rows'),[p.rank,p.name,p.points,p.buchholz,p.sonnebornBerger,p.buchholzCut1]);
 }
+// Physical board layout. Chess Caddy board numbers are never changed.
+const roomPlan=[
+ {room:'Room 1',boards:[1,2,3,4,5],proctor:'Angelos Boules',id:'mx51m5h160mw',aliases:['Angelos Boules']},
+ {room:'Room 2',boards:[6,7,8,9,10],proctor:'Othon Pagounes',id:'mx51m5h10ylh',aliases:['Othon Pagounes']},
+ {room:'Room 3',boards:[11,12,13,14,15],proctor:'Mica Khalil',id:'mx51m5h101ue',aliases:['Mica Khalil','Michael Khalil']}
+];
+const matchName=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
+function assignRooms(games){
+ const playing=games.filter(g=>g.board!=null).sort((a,b)=>Number(a.board)-Number(b.board));
+ const byes=games.filter(g=>g.board==null);
+ const assigns=new Map(), occupied=new Set(), coverage=[];
+ const matches=(g,p)=>g.whiteId===p.id||g.blackId===p.id||[g.white,g.black].some(n=>p.aliases.some(a=>matchName(a)===matchName(n)));
+ // Assign each proctor's entire game to the first board in their designated room.
+ for(const room of roomPlan){
+  const game=playing.find(g=>matches(g,room));
+  if(game&&!assigns.has(game)){
+   const physicalBoard=room.boards[0];assigns.set(game,{physicalBoard,room:room.room});occupied.add(physicalBoard);
+   coverage.push({room:room.room,proctor:room.proctor,kind:'playing'});
+  }else if(!game&&byes.some(g=>matches(g,room))){
+   coverage.push({room:room.room,proctor:room.proctor,kind:'bye'});
+  }else{
+   coverage.push({room:room.room,proctor:null,kind:'uncovered'});
+  }
+ }
+ // One non-playing backup covers the first unstaffed room; flag any further gap.
+ const missing=coverage.filter(c=>c.kind==='uncovered');
+ if(missing.length){missing[0].proctor='Backup proctor';missing[0].kind='backup'}
+ const available=roomPlan.flatMap(r=>r.boards.filter(b=>!occupied.has(b)).map(physicalBoard=>({physicalBoard,room:r.room})));
+ for(const game of playing)if(!assigns.has(game))assigns.set(game,available.shift()||{physicalBoard:null,room:'Ask organizer'});
+ const assigned=playing.map(g=>({...g,...assigns.get(g)})).sort((a,b)=>(a.physicalBoard??Infinity)-(b.physicalBoard??Infinity)||Number(a.board)-Number(b.board));
+ return {games:[...assigned,...byes],coverage,overflow:assigned.some(g=>g.physicalBoard==null)};
+}
 function renderPairings(){
  const round=snapshot?.rounds.find(r=>String(r.number)===$('round-select').value);
- const tbody=$('pairing-rows');tbody.replaceChildren();if(!round)return;
+ const tbody=$('pairing-rows');tbody.replaceChildren();if(!round){$('room-coverage').hidden=true;return}
  const t=times[Number(round.number)-1];$('round-time').textContent=t?'Starts '+t[0]+' · Forfeit at '+t[1]+' ET':'See organizer for start time.';
- const q=$('player-search').value.trim().toLowerCase();
- for(const g of round.games){if(q&&! [g.white,g.black].join(' ').toLowerCase().includes(q))continue;
- const room=g.room||snapshot.rooms?.[g.board]||'Room TBA';
- row(tbody,[g.board==null?'Bye':g.board+' · '+room,g.white||'—',g.black||'Bye',g.result||'Pending']);}
+ const q=matchName($('player-search').value);
+ const plan=snapshot.source==='chess-caddy'?assignRooms(round.games):null;
+ const coverage=$('room-coverage');coverage.hidden=!plan;
+ if(plan){
+  const labels=plan.coverage.map(c=>c.room+': '+(c.proctor||'⚠ No proctor assigned')+(c.kind==='bye'?' (bye)':''));
+  coverage.textContent=labels.join(' · ')+(plan.overflow?' · ⚠ Not enough physical boards; contact organizer.':'');
+ }
+ for(const g of plan?.games||round.games){
+  if(q&&!matchName([g.white,g.black].join(' ')).includes(q))continue;
+  const room=g.room||snapshot.rooms?.[g.board]||'Room TBA';
+  const board=g.board==null?'Bye':plan?(g.physicalBoard==null?'Unassigned':('Board '+g.physicalBoard+' · '+room))+' (Caddy '+g.board+')':g.board+' · '+room;
+  row(tbody,[board,g.white||'—',g.black||'Bye',g.result||'Pending']);
+ }
  if(!tbody.children.length)row(tbody,['—','No matching players','—','—']);
 }
 // Chess Caddy's native Swiss backup is the primary publication format.
@@ -50,9 +91,9 @@ function normalizeExport(d){
     w.opponents.push({id:g.blackId,score:res==='white'?1:res==='draw'?.5:0});
     b.opponents.push({id:g.whiteId,score:res==='black'?1:res==='draw'?.5:0});
    }
-   return {board:g.board,white:w.name,black:b.name,result:labels[res]||'Pending'};
+   return {board:g.board,whiteId:g.whiteId,blackId:g.blackId,white:w.name,black:b.name,result:labels[res]||'Pending'};
   });
-  const addBye=(id,value)=>{const p=get(id);p.points+=value;games.push({board:null,white:p.name,black:'Bye',result:value===1?'1 point':'½ point'})};
+  const addBye=(id,value)=>{const p=get(id);p.points+=value;games.push({board:null,whiteId:id,white:p.name,black:'Bye',result:value===1?'1 point':'½ point'})};
   if(r.byePlayerId)addBye(r.byePlayerId,r.byeHalf?.5:1);
   for(const id of r.halfByes||[])addBye(id,.5);
   return {number:r.number,games};
@@ -88,6 +129,7 @@ async function refresh(){
  }catch{lastError=true;if(loaded)render();else{$('live-status').textContent=$('standing-status').textContent='Could not load tournament updates. Retrying automatically.'}}
  finally{busy=false}
 }
+const coverage=document.createElement('aside');coverage.id='room-coverage';coverage.hidden=true;coverage.setAttribute('role','status');$('round-time').after(coverage);
 $('round-select').addEventListener('change',renderPairings);$('player-search').addEventListener('input',renderPairings);
 refresh();setInterval(refresh,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 })();
