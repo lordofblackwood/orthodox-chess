@@ -2,7 +2,7 @@ import unittest
 from sync_chesscaddy import parse_publication, validate_url, EVENT_NAME
 URL='https://chesscaddy.com/t/abc123'
 def fixture(rounds, players, count):
-    return '<div class="t-head"><h1>'+EVENT_NAME+'</h1><div>Swiss · 2026-12-05 · '+str(len(players))+' entrants · '+str(count)+' rounds</div></div><main>'+rounds+'<h2>Standings</h2><table><thead><tr><th>#</th><th>PLAYER</th><th>PTS</th><th>BUCH.</th><th>W–D–L</th></tr></thead><tbody>'+''.join(f'<tr><td>{i+1}</td><td class="pn">🥇 {p[0]}</td><td>{p[1]}</td><td>{p[2]}</td><td>0–0–0</td></tr>' for i,p in enumerate(players))+'</tbody></table></main>'
+    return '<div id="t-head"><h1>'+EVENT_NAME+'</h1><div>Swiss · 2026-12-05 · '+str(len(players))+' entrants · '+str(count)+' rounds</div></div><main>'+rounds+'<h2>Standings</h2><table><thead><tr><th>#</th><th>PLAYER</th><th>PTS</th><th>BUCH.</th><th>W–D–L</th></tr></thead><tbody>'+''.join(f'<tr><td>{i+1}</td><td class="pn">🥇 {p[0]}</td><td>{p[1]}</td><td>{p[2]}</td><td>0–0–0</td></tr>' for i,p in enumerate(players))+'</tbody></table></main>'
 def board(n,w,b,result='vs'):
     return f'<div class="board"><span class="bn">{n}</span><span class="w">{w}</span><span class="vs">{result}</span><span class="b">{b}</span></div>'
 def round(n,*boards):
@@ -29,7 +29,7 @@ class Tests(unittest.TestCase):
     def test_unknown_website(self):
         with self.assertRaises(ValueError):validate_url('https://example.com/t/abc')
     def test_zero_round(self):
-        s=parse_publication(fixture('', [('A',0,0)],0),URL)
+        s=parse_publication(fixture('', [('A',0,0)],0),URL,expected_name=EVENT_NAME)
         self.assertEqual(len(s['rounds']),0)
     def test_missing_round_fails(self):
         with self.assertRaises(ValueError):parse_publication(fixture('', [('A',0,0)],1),URL)
