@@ -55,12 +55,12 @@ export default {
       if (cached) return clientResponse(cached,origin);
 
       const upstream = await fetch(source, {
-        redirect:'error',
+        redirect:'manual',
         headers:{'Accept':'text/html','Cache-Control':'no-cache','Pragma':'no-cache'},
         cf:{cacheTtl:0,cacheEverything:false},
         signal:AbortSignal.timeout(5000)
       });
-      if (!upstream.ok) throw new Error('Publication unavailable');
+      if (!upstream.ok) throw new Error('Chess Caddy returned HTTP ' + upstream.status);
       const bytes = await upstream.arrayBuffer();
       if (bytes.byteLength > MAX_HTML_BYTES) throw new Error('Publication exceeds size limit');
       const html = new TextDecoder().decode(bytes);
@@ -73,7 +73,8 @@ export default {
       const copy = response.clone();
       ctx.waitUntil(cache.put(key,copy));
       return clientResponse(response,origin);
-    } catch {
+    } catch (error) {
+      console.warn('Tournament relay failed:', String(error?.message || error));
       return clientResponse(jsonResponse({error:'Tournament publication temporarily unavailable'},502),origin);
     }
   }
