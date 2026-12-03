@@ -97,7 +97,7 @@ def validate_url(raw):
 
 def fetch_page(url):
     url = validate_url(url)
-    req = urllib.request.Request(url, headers={"User-Agent":"NE-Orthodox-Chess public results sync/1.0", "Accept":"text/html"})
+    req = urllib.request.Request(url, headers={"User-Agent":"NE-Orthodox-Chess public results sync/1.0", "Accept":"text/html", "Cache-Control":"no-cache", "Pragma":"no-cache"})
     with urllib.request.urlopen(req, timeout=15) as response:
         if validate_url(response.geturl()) != url:
             raise ValueError("Unexpected publication redirect")
@@ -288,7 +288,7 @@ def main():
                 raise
         if not loop or dt.datetime.now(dt.timezone.utc)>=deadline:
             return
-        time.sleep(20 if now.date().isoformat()==EVENT_DATE else 30)
+        time.sleep(10)
 
 
 if __name__=="__main__":
