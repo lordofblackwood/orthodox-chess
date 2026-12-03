@@ -3,81 +3,25 @@
   "source": "chess-caddy-published",
   "sourceUrl": "https://chesscaddy.com/t/577uy4rb",
   "tournamentName": "New England Pan-Orthodox Chess Tournament",
-  "rounds": [
-    {
-      "number": 1,
-      "games": [
-        {
-          "board": 1,
-          "white": "Mica Khalil",
-          "black": "Angelos Boules",
-          "result": "0–1"
-        }
-      ]
-    },
-    {
-      "number": 2,
-      "games": [
-        {
-          "board": 1,
-          "white": "Angelos Boules",
-          "black": "Mica Khalil",
-          "result": "0–1"
-        }
-      ]
-    },
-    {
-      "number": 3,
-      "games": [
-        {
-          "board": 1,
-          "white": "Mica Khalil",
-          "black": "Angelos Boules",
-          "result": "½–½"
-        }
-      ]
-    },
-    {
-      "number": 4,
-      "games": [
-        {
-          "board": 1,
-          "white": "Angelos Boules",
-          "black": "Mica Khalil",
-          "result": "1–0"
-        }
-      ]
-    },
-    {
-      "number": 5,
-      "games": [
-        {
-          "board": 1,
-          "white": "Mica Khalil",
-          "black": "Angelos Boules",
-          "result": "Pending"
-        }
-      ]
-    }
-  ],
+  "rounds": [],
   "standings": [
     {
       "rank": 1,
       "name": "Angelos Boules",
-      "points": 2.5,
-      "buchholz": 6,
-      "sonnebornBerger": 3.75,
-      "buchholzCut1": 4.5
+      "points": 0,
+      "buchholz": 0,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 0
     },
     {
-      "rank": 2,
+      "rank": 1,
       "name": "Mica Khalil",
-      "points": 1.5,
-      "buchholz": 10,
-      "sonnebornBerger": 3.75,
-      "buchholzCut1": 7.5
+      "points": 0,
+      "buchholz": 0,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 0
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-03T23:29:35.692107+00:00"
+  "updatedAt": "2026-12-03T23:30:27.901526+00:00"
 }
