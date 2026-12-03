@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const times=[['11:00 AM','11:10 AM'],['11:45 AM','11:55 AM'],['12:30 PM','12:40 PM'],['1:15 PM','1:25 PM'],['2:00 PM','2:10 PM'],['2:45 PM','2:55 PM']];
 let snapshot=null, loaded=false, busy=false, lastError=false;
-const status=()=> snapshot?.source==='chess-caddy' ? 'Latest Chess Caddy export loaded.' : snapshot?.updatedAt ? 'Published '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : 'Pairings have not been published yet.';
+const status=()=> snapshot?.source==='chess-caddy-published' ? 'Chess Caddy synced '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : snapshot?.source==='chess-caddy' ? 'Latest Chess Caddy export loaded.' : snapshot?.updatedAt ? 'Published '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : 'Pairings have not been published yet.';
 function row(target,values){const tr=document.createElement('tr');for(const value of values){const td=document.createElement('td');td.textContent=value??'—';tr.append(td)}target.append(tr)}
 function render(){
  const rounds=snapshot?.rounds||[], standings=snapshot?.standings||[];
@@ -57,7 +57,7 @@ function renderPairings(){
  const tbody=$('pairing-rows');tbody.replaceChildren();if(!round){$('room-coverage').hidden=true;return}
  const t=times[Number(round.number)-1];$('round-time').textContent=t?'Starts '+t[0]+' · Forfeit at '+t[1]+' ET':'See organizer for start time.';
  const q=matchName($('player-search').value);
- const plan=snapshot.source==='chess-caddy'?assignRooms(round.games):null;
+ const plan=['chess-caddy','chess-caddy-published'].includes(snapshot.source)?assignRooms(round.games):null;
  const coverage=$('room-coverage');coverage.hidden=!plan;
  if(plan){
   const labels=plan.coverage.map(c=>c.room+': '+(c.proctor||'⚠ No proctor assigned')+(c.kind==='bye'?' (bye)':''));
@@ -71,7 +71,7 @@ function renderPairings(){
  }
  if(!tbody.children.length)row(tbody,['—','No matching players','—','—']);
 }
-// Chess Caddy's native Swiss backup is the primary publication format.
+// Published Chess Caddy snapshots are primary; exports remain the manual fallback.
 const exportNames=['New England Pan-Orthodox Chess Tournament.json','NE_Pan_Orthodox_Chess_Tournament_Clean.json','tournament.json'];
 const rawBase='https://raw.githubusercontent.com/lordofblackwood/orthodox-chess/main/';
 function normalizeExport(d){
@@ -106,15 +106,28 @@ function normalizeExport(d){
  return {schemaVersion:1,source:'chess-caddy',updatedAt:null,rounds,standings:rounds.length?standings:[],rooms:{}};
 }
 function validate(d){if(d?.tournament)return normalizeExport(d);if(d?.schemaVersion!==1||!Array.isArray(d.rounds)||!Array.isArray(d.standings)||d.rounds.some(r=>!Array.isArray(r.games)))throw Error('Unsupported tournament snapshot');return d}
+async function readRepoFile(name){
+ const path=encodeURIComponent(name)+'?ts='+Date.now();
+ for(const url of [rawBase+path,path]){
+  try{
+   const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(8000)});
+   if(response.ok)return await response.json();
+  }catch{/* Try the alternate host. */}
+ }
+ throw Error('No valid repository data');
+}
 async function getLatest(){
+ let config;
+ try{config=await readRepoFile('chesscaddy-source.json')}catch{
+  if(snapshot?.source==='chess-caddy-published')throw Error('Live configuration unavailable');
+ }
+ if(config?.enabled && config.url){
+  const next=validate(await readRepoFile('chesscaddy-live.json'));
+  if(next.source!=='chess-caddy-published'||next.sourceUrl!==config.url||!next.updatedAt)throw Error('Waiting for the current Chess Caddy relay');
+  return next;
+ }
  for(const name of exportNames){
-  const path=encodeURIComponent(name)+'?ts='+Date.now();
-  for(const url of [rawBase+path,path]){
-   try{
-    const response=await fetch(url,{cache:'no-store'});
-    if(response.ok)return validate(await response.json());
-   }catch{/* Try the alternate host, then the next supported filename. */}
-  }
+  try{return validate(await readRepoFile(name))}catch{/* Try the next supported filename. */}
  }
  throw Error('No valid tournament publication');
 }
@@ -123,8 +136,8 @@ async function refresh(){
  try{
   const next=await getLatest();
   // Once the native export has been loaded, never replace it with the old placeholder.
-  if(snapshot?.source==='chess-caddy'&&next.source!=='chess-caddy')throw Error('Native export unavailable');
-  if(next.source==='chess-caddy'||!snapshot?.updatedAt||(next.updatedAt&&Date.parse(next.updatedAt)>=Date.parse(snapshot.updatedAt)))snapshot=next;
+  if(snapshot?.source==='chess-caddy'&&!['chess-caddy','chess-caddy-published'].includes(next.source))throw Error('Native export unavailable');
+  if(next.source!==snapshot?.source||next.source==='chess-caddy'||!snapshot?.updatedAt||(next.updatedAt&&Date.parse(next.updatedAt)>=Date.parse(snapshot.updatedAt)))snapshot=next;
   lastError=false;loaded=true;render();
  }catch{lastError=true;if(loaded)render();else{$('live-status').textContent=$('standing-status').textContent='Could not load tournament updates. Retrying automatically.'}}
  finally{busy=false}
