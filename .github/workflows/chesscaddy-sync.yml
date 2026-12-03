@@ -1,0 +1,44 @@
+name: Chess Caddy tournament sync
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Probe (test only), once (publish once) or live (event day)"
+        type: choice
+        options: [probe, once, live]
+        default: probe
+      source_url:
+        description: "Optional published link for a read-only probe"
+        type: string
+        required: false
+  push:
+    branches: [main]
+    paths: [chesscaddy-source.json]
+  schedule:
+    # December 5, 9:23 AM Eastern; the Python relay stops shortly after awards.
+    - cron: "23 14 5 12 *"
+permissions:
+  contents: write
+concurrency:
+  group: chesscaddy-${{ github.event_name == 'workflow_dispatch' && inputs.mode == 'probe' && 'probe' || 'live' }}
+  cancel-in-progress: true
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Configure data-only commit author
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Run parser tests
+        run: python3 -m unittest -v test_chesscaddy_sync.py
+      - name: Retrieve published tournament
+        env:
+          SOURCE_URL: ${{ github.event_name == 'workflow_dispatch' && inputs.source_url || '' }}
+          SYNC_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'live' }}
+        run: python3 sync_chesscaddy.py
