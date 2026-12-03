@@ -44,6 +44,17 @@
           "board": 1,
           "white": "Angelos Boules",
           "black": "Mica Khalil",
+          "result": "1–0"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "games": [
+        {
+          "board": 1,
+          "white": "Mica Khalil",
+          "black": "Angelos Boules",
           "result": "Pending"
         }
       ]
@@ -53,20 +64,20 @@
     {
       "rank": 1,
       "name": "Angelos Boules",
-      "points": 1.5,
-      "buchholz": 4.5,
-      "sonnebornBerger": 2.25,
-      "buchholzCut1": 3.0
+      "points": 2.5,
+      "buchholz": 6,
+      "sonnebornBerger": 3.75,
+      "buchholzCut1": 4.5
     },
     {
       "rank": 2,
       "name": "Mica Khalil",
       "points": 1.5,
-      "buchholz": 4.5,
-      "sonnebornBerger": 2.25,
-      "buchholzCut1": 3.0
+      "buchholz": 10,
+      "sonnebornBerger": 3.75,
+      "buchholzCut1": 7.5
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-03T23:03:08.027540+00:00"
+  "updatedAt": "2026-12-03T23:29:35.692107+00:00"
 }
