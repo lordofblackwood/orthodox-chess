@@ -3,7 +3,7 @@
 const $=id=>document.getElementById(id);
 const times=[['11:00 AM','11:10 AM'],['11:45 AM','11:55 AM'],['12:30 PM','12:40 PM'],['1:15 PM','1:25 PM'],['2:00 PM','2:10 PM'],['2:45 PM','2:55 PM']];
 let snapshot=null, loaded=false, busy=false, lastError=false;
-const status=()=> snapshot?.source==='chess-caddy-published' ? 'Chess Caddy synced '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : snapshot?.source==='chess-caddy' ? 'Latest Chess Caddy export loaded.' : snapshot?.updatedAt ? 'Published '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : 'Pairings have not been published yet.';
+const status=()=> snapshot?.source==='chess-caddy-published' ? 'Synced '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : snapshot?.source==='chess-caddy' ? 'Latest Chess Caddy export loaded.' : snapshot?.updatedAt ? 'Published '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : 'Pairings have not been published yet.';
 function row(target,values){const tr=document.createElement('tr');for(const value of values){const td=document.createElement('td');td.textContent=value??'—';tr.append(td)}target.append(tr)}
 function render(){
  const rounds=snapshot?.rounds||[], standings=snapshot?.standings||[];
@@ -66,7 +66,7 @@ function renderPairings(){
  for(const g of plan?.games||round.games){
   if(q&&!matchName([g.white,g.black].join(' ')).includes(q))continue;
   const room=g.room||snapshot.rooms?.[g.board]||'Room TBA';
-  const board=g.board==null?'Bye':plan?(g.physicalBoard==null?'Unassigned':('Board '+g.physicalBoard+' · '+room))+' (Caddy '+g.board+')':g.board+' · '+room;
+  const board=g.board==null?'Bye':plan?(g.physicalBoard==null?'Unassigned':('Board '+g.physicalBoard+' · '+room))+' (Game '+g.board+')':g.board+' · '+room;
   row(tbody,[board,g.white||'—',g.black||'Bye',g.result||'Pending']);
  }
  if(!tbody.children.length)row(tbody,['—','No matching players','—','—']);
