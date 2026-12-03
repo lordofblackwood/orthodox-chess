@@ -3,6 +3,7 @@
 const $=id=>document.getElementById(id);
 const times=[['11:00 AM','11:10 AM'],['11:45 AM','11:55 AM'],['12:30 PM','12:40 PM'],['1:15 PM','1:25 PM'],['2:00 PM','2:10 PM'],['2:45 PM','2:55 PM']];
 let snapshot=null, loaded=false, busy=false, lastError=false;
+let relayConfigured=false, relayBackoffUntil=0;
 const status=()=> snapshot?.source==='chess-caddy-published' ? 'Synced '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : snapshot?.source==='chess-caddy' ? 'Latest Chess Caddy export loaded.' : snapshot?.updatedAt ? 'Published '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : 'Pairings have not been published yet.';
 function row(target,values){const tr=document.createElement('tr');for(const value of values){const td=document.createElement('td');td.textContent=value??'—';tr.append(td)}target.append(tr)}
 function render(){
@@ -117,6 +118,121 @@ async function readRepoFile(name){
  }
  throw Error('No valid repository data');
 }
+function publicText(node){
+ return String(node?.textContent??'').trim().replace(/\s+/g,' ');
+}
+function publicName(node){
+ return publicText(node).replace(/^[🥇🥈🥉🏅\s]+/u,'').trim();
+}
+function publicNumber(value){
+ const cleaned=String(value).trim().replace('½','.5').replace(',','.');
+ const number=Number(cleaned);
+ if(!cleaned||!Number.isFinite(number))throw Error('Invalid published score');
+ return number;
+}
+function publicResult(value){
+ const result=String(value).trim().replace(/[–—−]/g,'-');
+ if(!result||/^(vs\.?|v|pending)$/i.test(result))return {label:'Pending',score:null};
+ const patterns=[
+  [/\b1\s*-\s*0\b/,1,'1–0'],
+  [/\b0\s*-\s*1\b/,0,'0–1'],
+  [/(?:½|0[.]5|1\/2)\s*-\s*(?:½|0[.]5|1\/2)/,.5,'½–½'],
+  [/\b0\s*-\s*0\b/,null,'0–0']
+ ];
+ for(const [pattern,score,label] of patterns){
+  if(!pattern.test(result))continue;
+  if(/forfeit|no-show/i.test(result)||label==='0–0')return {label:label+' (forfeit)',score:null};
+  return {label,score};
+ }
+ return {label:result,score:null};
+}
+function parseRelayPublication(payload,sourceUrl){
+ if(payload?.sourceUrl!==sourceUrl||typeof payload.html!=='string'||payload.html.length>2_000_000||!Number.isFinite(Date.parse(payload.fetchedAt)))throw Error('Invalid live publication response');
+ const doc=new DOMParser().parseFromString(payload.html,'text/html');
+ const meta=doc.querySelector('#t-head, .t-head');
+ const title=publicText(meta?.querySelector('h1'));
+ if(title!=='New England Pan-Orthodox Chess Tournament'||!publicText(meta).includes('2026-12-05'))throw Error('Unexpected tournament publication');
+ const expected=publicText(meta).match(/(\d+)\s+rounds?\b/i);
+ if(!expected)throw Error('Missing round count');
+ const expectedRounds=Number(expected[1]);
+ const table=[...doc.querySelectorAll('table')].find(t=>{
+  const headers=[...t.querySelectorAll('th')].map(h=>publicText(h).toLowerCase());
+  return headers.includes('player')&&headers.includes('pts')&&headers.some(h=>h.includes('buch'));
+ });
+ if(!table)throw Error('Missing published standings');
+ const standings=[...table.querySelectorAll('tbody tr')].map(tr=>{
+  const cells=[...tr.querySelectorAll('td')];
+  if(cells.length<4)throw Error('Malformed standings row');
+  const name=publicName(cells[1]);
+  if(!name)throw Error('Missing player name');
+  return {rank:publicNumber(publicText(cells[0])),name,points:publicNumber(publicText(cells[2])),
+   buchholz:publicNumber(publicText(cells[3])),sonnebornBerger:null,buchholzCut1:null};
+ });
+ const points=new Map(standings.map(p=>[p.name,p.points]));
+ if(!standings.length||points.size!==standings.length)throw Error('Invalid player roster');
+ const opponents=new Map(standings.map(p=>[p.name,[]]));
+ const byRound=new Map();
+ let understoodResults=true;
+ for(const heading of doc.querySelectorAll('h2,h3,summary')){
+  const match=publicText(heading).match(/\bRound\s+(\d+)\b/i);
+  if(!match)continue;
+  let section=heading.parentElement;
+  if(!section.querySelector('.board')&&section.parentElement?.classList.contains('card'))section=section.parentElement;
+  const number=Number(match[1]), games=[], played=new Set(), boards=new Set();
+  for(const board of section.querySelectorAll('.board')){
+   const nb=board.querySelector('.bn'),w=board.querySelector('.w'),b=board.querySelector('.b');
+   if(!nb||!w||!b)continue;
+   const boardNumber=publicNumber(publicText(nb)),white=publicName(w),black=publicName(b);
+   if(!Number.isInteger(boardNumber)||boardNumber<1||boards.has(boardNumber)||!points.has(white)||!points.has(black)||white===black||played.has(white)||played.has(black))throw Error('Invalid pairing');
+   boards.add(boardNumber);played.add(white);played.add(black);
+   const result=publicResult(publicText(board.querySelector('.res')||board.querySelector('.result')||board.querySelector('.vs')));
+   games.push({board:boardNumber,white,black,result:result.label,score:result.score});
+  }
+  for(const bye of section.querySelectorAll('.bye')){
+   const value=publicText(bye);
+   for(const name of points.keys()){
+    const escaped=name.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\async function readLiveSnapshot(config){');
+    if(played.has(name)||!new RegExp('(^|[^\\p{L}\\p{N}])'+escaped+'($|[^\\p{L}\\p{N}])','u').test(value))continue;
+    const half=/½|half.point|0[.]5/i.test(value);
+    games.push({board:null,white:name,black:'Bye',result:half?'½ point':'1 point',score:null});
+    played.add(name);
+   }
+  }
+  if(!games.length)continue;
+  if(byRound.has(number)&&JSON.stringify(byRound.get(number).games)!==JSON.stringify(games))throw Error('Conflicting round cards');
+  byRound.set(number,{number,games});
+ }
+ const rounds=[...byRound.values()].sort((a,b)=>a.number-b.number);
+ if(expectedRounds&&rounds.at(-1)?.number!==expectedRounds)throw Error('Latest published round is missing');
+ for(const round of rounds){
+  for(const game of round.games){
+   const score=game.score;delete game.score;
+   if(game.board===null||game.result==='Pending'||/forfeit/i.test(game.result))continue;
+   if(score===null){understoodResults=false;continue;}
+   opponents.get(game.white).push({name:game.black,score});
+   opponents.get(game.black).push({name:game.white,score:1-score});
+  }
+ }
+ const complete=understoodResults&&rounds.length===expectedRounds&&rounds.every((r,i)=>r.number===i+1);
+ if(complete){
+  for(const player of standings){
+   const ops=opponents.get(player.name);
+   const scores=ops.map(op=>points.get(op.name)),sum=scores.reduce((a,b)=>a+b,0);
+   if(Math.abs(sum-player.buchholz)>1e-7)continue;
+   player.sonnebornBerger=ops.reduce((a,op)=>a+op.score*points.get(op.name),0);
+   player.buchholzCut1=sum-(scores.length?Math.min(...scores):0);
+  }
+ }
+ return {schemaVersion:1,source:'chess-caddy-published',sourceUrl,tournamentName:title,updatedAt:payload.fetchedAt,rounds,standings,rooms:{}};
+}
+async function readCloudflareRelay(config){
+ const endpoint=new URL(config.relayUrl);
+ if(endpoint.protocol!=='https:'||!endpoint.hostname.endsWith('.workers.dev'))throw Error('Invalid live relay address');
+ const response=await fetch(endpoint.href,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(5000)});
+ if(!response.ok)throw Error('Live relay unavailable');
+ return parseRelayPublication(await response.json(),config.url);
+}
+
 async function readLiveSnapshot(config){
  const path='chesscaddy-live.json?ts='+Math.floor(Date.now()/5000);
  const candidates=await Promise.allSettled([rawBase+path,rawRefBase+path,path].map(async url=>{
@@ -135,7 +251,11 @@ async function getLatest(){
  try{config=await readRepoFile('chesscaddy-source.json')}catch{
   if(snapshot?.source==='chess-caddy-published')throw Error('Live configuration unavailable');
  }
+ relayConfigured=Boolean(config?.enabled&&config.relayUrl);
  if(config?.enabled && config.url){
+  if(relayConfigured&&Date.now()>=relayBackoffUntil){
+   try{return await readCloudflareRelay(config)}catch{relayBackoffUntil=Date.now()+30000}
+  }
   return readLiveSnapshot(config);
  }
  for(const name of exportNames){
@@ -156,5 +276,9 @@ async function refresh(){
 }
 const coverage=document.createElement('aside');coverage.id='room-coverage';coverage.hidden=true;coverage.setAttribute('role','status');$('round-time').after(coverage);
 $('round-select').addEventListener('change',renderPairings);$('player-search').addEventListener('input',renderPairings);
-refresh();setInterval(refresh,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+function poll(){
+ if(!document.hidden)refresh();
+ setTimeout(poll,relayConfigured?8000:5000);
+}
+poll();document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 })();
