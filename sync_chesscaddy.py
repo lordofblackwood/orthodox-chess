@@ -133,7 +133,7 @@ def parse_publication(data, source_url, *, expected_name=None):
     title = clean(head.text)
     if expected_name and title != expected_name:
         raise ValueError("Publication is not the configured tournament")
-    meta = doc.find(cls="t-head")
+    meta = next((node for node in doc.descendants() if node.attrs.get("id") == "t-head"), None) or doc.find(cls="t-head")
     meta_text = clean(meta.text) if meta else ""
     if expected_name and EVENT_DATE not in meta_text:
         raise ValueError("Publication date mismatch")
