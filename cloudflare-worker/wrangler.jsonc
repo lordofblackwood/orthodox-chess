@@ -1,0 +1,7 @@
+{
+  "name": "ne-orthodox-chess-live",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "vars": {"CHESSCADDY_URL": "https://chesscaddy.com/t/577uy4rb"}
+}
