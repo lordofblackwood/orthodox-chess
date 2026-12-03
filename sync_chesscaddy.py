@@ -269,12 +269,12 @@ def main():
     if source!=read_config():
         raise ValueError("Live sync requires the configured publication link.")
     now=dt.datetime.now(dt.timezone.utc)
-    if os.environ.get("GITHUB_EVENT_NAME")=="schedule" and now.date().isoformat()!=EVENT_DATE:
-        print("Not the tournament day; scheduled run skipped.")
+    if os.environ.get("GITHUB_EVENT_NAME")=="schedule" and not dt.date(2026,12,3)<=now.date()<=dt.date.fromisoformat(EVENT_DATE):
+        print("Outside the tournament sync dates; scheduled run skipped.")
         return
     event_end=dt.datetime(2026,12,5,20,45,tzinfo=dt.timezone.utc)
     deadline=min(event_end,now+dt.timedelta(hours=5,minutes=50))
-    loop=mode=="live" and now.date().isoformat()==EVENT_DATE and now<event_end
+    loop=mode=="live" and now<event_end
     while True:
         try:
             snapshot=parse_publication(fetch_page(source),source,expected_name=EVENT_NAME)
@@ -288,7 +288,7 @@ def main():
                 raise
         if not loop or dt.datetime.now(dt.timezone.utc)>=deadline:
             return
-        time.sleep(20)
+        time.sleep(20 if now.date().isoformat()==EVENT_DATE else 30)
 
 
 if __name__=="__main__":
