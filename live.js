@@ -74,6 +74,7 @@ function renderPairings(){
 // Published Chess Caddy snapshots are primary; exports remain the manual fallback.
 const exportNames=['New England Pan-Orthodox Chess Tournament.json','NE_Pan_Orthodox_Chess_Tournament_Clean.json','tournament.json'];
 const rawBase='https://raw.githubusercontent.com/lordofblackwood/orthodox-chess/main/';
+const rawRefBase='https://raw.githubusercontent.com/lordofblackwood/orthodox-chess/refs/heads/main/';
 function normalizeExport(d){
  if(d?.tournament?.type!=='swiss'||!Array.isArray(d.players)||!Array.isArray(d.rounds)||d.rounds.some(r=>!Array.isArray(r.pairings)))throw Error('Unsupported Chess Caddy export');
  const players=new Map(d.players.map(p=>[p.id,{name:String(p.name||'').replace(/\s+/g,' ').trim(),points:Number(p.lateBonus||0),opponents:[]}]));
@@ -116,15 +117,26 @@ async function readRepoFile(name){
  }
  throw Error('No valid repository data');
 }
+async function readLiveSnapshot(config){
+ const path='chesscaddy-live.json?ts='+Math.floor(Date.now()/5000);
+ const candidates=await Promise.allSettled([rawBase+path,rawRefBase+path,path].map(async url=>{
+  const response=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(4000)});
+  if(!response.ok)throw Error('Snapshot unavailable');
+  const data=validate(await response.json());
+  if(data.source!=='chess-caddy-published'||data.sourceUrl!==config.url||!data.updatedAt)throw Error('Wrong tournament snapshot');
+  return data;
+ }));
+ const valid=candidates.filter(result=>result.status==='fulfilled').map(result=>result.value);
+ if(!valid.length)throw Error('Waiting for the current Chess Caddy relay');
+ return valid.sort((a,b)=>Date.parse(b.updatedAt)-Date.parse(a.updatedAt))[0];
+}
 async function getLatest(){
  let config;
  try{config=await readRepoFile('chesscaddy-source.json')}catch{
   if(snapshot?.source==='chess-caddy-published')throw Error('Live configuration unavailable');
  }
  if(config?.enabled && config.url){
-  const next=validate(await readRepoFile('chesscaddy-live.json'));
-  if(next.source!=='chess-caddy-published'||next.sourceUrl!==config.url||!next.updatedAt)throw Error('Waiting for the current Chess Caddy relay');
-  return next;
+  return readLiveSnapshot(config);
  }
  for(const name of exportNames){
   try{return validate(await readRepoFile(name))}catch{/* Try the next supported filename. */}
@@ -144,5 +156,5 @@ async function refresh(){
 }
 const coverage=document.createElement('aside');coverage.id='room-coverage';coverage.hidden=true;coverage.setAttribute('role','status');$('round-time').after(coverage);
 $('round-select').addEventListener('change',renderPairings);$('player-search').addEventListener('input',renderPairings);
-refresh();setInterval(refresh,15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+refresh();setInterval(refresh,5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 })();
