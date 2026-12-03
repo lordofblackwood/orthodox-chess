@@ -13,8 +13,11 @@ on:
         required: false
   push:
     branches: [main]
-    paths: [chesscaddy-source.json]
+    paths: [chesscaddy-source.json, .github/workflows/chesscaddy-sync.yml]
   schedule:
+    # Refresh every four hours before the event to renew the limited-duration relay.
+    - cron: "17 */4 3-4 12 *"
+    - cron: "17 2,6,10 5 12 *"
     # December 5, 9:23 AM Eastern; the Python relay stops shortly after awards.
     - cron: "23 14 5 12 *"
 permissions:
