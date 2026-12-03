@@ -8,6 +8,8 @@ const status=()=> snapshot?.source==='chess-caddy-published' ? 'Synced '+new Dat
 function row(target,values){const tr=document.createElement('tr');for(const value of values){const td=document.createElement('td');td.textContent=value??'—';tr.append(td)}target.append(tr)}
 function render(){
  const rounds=snapshot?.rounds||[], standings=snapshot?.standings||[];
+ $('live-status').dataset.transport=snapshot?.transport||'github';
+ $('standing-status').dataset.transport=snapshot?.transport||'github';
  $('live-status').textContent=(rounds.length?status():'Pairings have not been published yet.')+(lastError?' Connection interrupted; showing last available publication.':'');
  $('standing-status').textContent=(standings.length?status():'Standings have not been published yet.')+(lastError?' Connection interrupted; showing last available publication.':'');
  $('round-control').hidden=!rounds.length;
@@ -230,7 +232,7 @@ async function readCloudflareRelay(config){
  if(endpoint.protocol!=='https:'||!endpoint.hostname.endsWith('.workers.dev'))throw Error('Invalid live relay address');
  const response=await fetch(endpoint.href,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(5000)});
  if(!response.ok)throw Error('Live relay unavailable');
- return parseRelayPublication(await response.json(),config.url);
+ return {...parseRelayPublication(await response.json(),config.url),transport:'cloudflare'};
 }
 
 async function readLiveSnapshot(config){
@@ -248,13 +250,20 @@ async function readLiveSnapshot(config){
 }
 async function getLatest(){
  let config;
- try{config=await readRepoFile('chesscaddy-source.json')}catch{
+ try{
+  const response=await fetch('chesscaddy-source.json?ts='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(2500)});
+  if(!response.ok)throw Error('Configuration unavailable');
+  config=await response.json();
+ }catch{try{config=await readRepoFile('chesscaddy-source.json')}catch{
   if(snapshot?.source==='chess-caddy-published')throw Error('Live configuration unavailable');
- }
+ }}
  relayConfigured=Boolean(config?.enabled&&config.relayUrl);
  if(config?.enabled && config.url){
   if(relayConfigured&&Date.now()>=relayBackoffUntil){
-   try{return await readCloudflareRelay(config)}catch{relayBackoffUntil=Date.now()+30000}
+   try{return await readCloudflareRelay(config)}catch(error){
+    console.warn('Live relay unavailable; using GitHub snapshot.',error.message);
+    relayBackoffUntil=Date.now()+30000;
+   }
   }
   return readLiveSnapshot(config);
  }
