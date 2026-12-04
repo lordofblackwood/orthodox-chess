@@ -6,7 +6,16 @@ let snapshot=null, loaded=false, busy=false, lastError=false;
 let relayConfigured=false, relayBackoffUntil=0;
 const status=()=> snapshot?.source==='chess-caddy-published' ? 'Synced '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : snapshot?.source==='chess-caddy' ? 'Latest Chess Caddy export loaded.' : snapshot?.updatedAt ? 'Published '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : 'Pairings have not been published yet.';
 function row(target,values){const tr=document.createElement('tr');for(const value of values){const td=document.createElement('td');td.textContent=value??'—';tr.append(td)}target.append(tr)}
+function updateEventViews() {
+ const latest = snapshot?.rounds.at(-1);
+ const usesRoomPlan = ['chess-caddy', 'chess-caddy-published'].includes(snapshot?.source);
+ const games = latest ? (usesRoomPlan ? assignRooms(latest.games).games : latest.games.map(game => ({
+  ...game, physicalBoard: game.board, room: game.room || snapshot.rooms?.[game.board]
+ }))) : [];
+ window.EventDay?.update(snapshot, latest, games, times, lastError);
+}
 function render(){
+ updateEventViews();
  const rounds=snapshot?.rounds||[], standings=snapshot?.standings||[];
  $('live-status').dataset.transport=snapshot?.transport||'github';
  $('standing-status').dataset.transport=snapshot?.transport||'github';
@@ -348,7 +357,7 @@ async function refresh(){
   if(snapshot?.source==='chess-caddy'&&!['chess-caddy','chess-caddy-published'].includes(next.source))throw Error('Native export unavailable');
   if(next.source!==snapshot?.source||next.source==='chess-caddy'||!snapshot?.updatedAt||(next.updatedAt&&Date.parse(next.updatedAt)>=Date.parse(snapshot.updatedAt)))snapshot=next;
   lastError=false;loaded=true;render();
- }catch{lastError=true;if(loaded)render();else{$('live-status').textContent=$('standing-status').textContent='Could not load tournament updates. Retrying automatically.'}}
+ }catch{lastError=true;if(loaded)render();else{updateEventViews();$('live-status').textContent=$('standing-status').textContent='Could not load tournament updates. Retrying automatically.'}}
  finally{busy=false}
 }
 $('round-select').addEventListener('change',renderPairings);$('player-search').addEventListener('input',renderPairings);

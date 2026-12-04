@@ -1,0 +1,53 @@
+.event-card{margin:1rem 0;padding:1.15rem 1.35rem;background:#fffaf1;border:1px solid var(--line);border-left:4px solid var(--burgundy);border-radius:8px}
+.event-card h2{margin:0;font-size:1.65rem}
+.event-heading,.event-actions,.wall-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+.event-heading{justify-content:space-between}
+.event-actions{margin-top:.25rem}
+#remember-form{margin-top:.65rem}
+#remember-name{max-width:100%;min-width:min(15rem,100%)}
+.event-card button,.wall-controls button{font:600 .92rem/1.2 system-ui;padding:.65rem .9rem;border-radius:5px;border:1px solid #715c48;color:var(--burgundy);background:#fffaf2;cursor:pointer}
+.event-actions button,.director-form button{background:var(--burgundy);color:white}
+.event-card :is(button,select,textarea):focus-visible,.wall-controls :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.event-card button:disabled,.wall-controls button:disabled{opacity:.55;cursor:default}
+.event-card [hidden],#wall[hidden],.wall-controls [hidden]{display:none!important}
+.event-card .eyebrow,.wall-event{color:#684c2b;font-weight:650;margin:.6rem 0 .2rem}
+.personal-title,.champion-name{font:700 clamp(1.45rem,4vw,2.2rem)/1.2 Georgia,serif;color:var(--burgundy);margin:.35rem 0}
+.personal-detail{margin:.2rem 0}
+.event-links a,.event-card a,.wall-controls a{color:var(--burgundy);font-weight:650}
+.final-card{margin:0 0 1.3rem;background:#f7edd6}
+.playoff-game{border-top:1px solid #d3c4a8;padding:.5rem 0}
+.playoff-game span,.director-form label,.director-form textarea{display:block}
+.director-form{margin-top:1rem;border-top:1px solid var(--line)}
+.director-form select{display:block;max-width:100%;margin:.2rem 0 .65rem}
+.director-form a{margin:.6rem;display:inline-block}
+.director-form textarea{width:100%;margin-top:.5rem}
+.wall-mode body{margin:0;background:var(--paper)}
+.wall-mode body> :is(header,main,footer,nav,.skip-link){display:none!important}
+#wall{width:100%;max-width:none;min-height:100vh;box-sizing:border-box;padding:clamp(.75rem,2vw,2rem);background:var(--paper);color:var(--ink)}
+#wall:fullscreen{overflow:auto}
+.wall-heading{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold);gap:1rem}
+.wall-heading h1{font-size:clamp(1.85rem,4vw,3.7rem);margin:.25rem 0}
+.wall-qr{display:grid;justify-items:center;font-size:.75rem;padding-bottom:.25rem}
+.wall-qr img{width:clamp(65px,8vw,100px);height:auto;image-rendering:pixelated}
+#wall-status{font-weight:650;color:var(--burgundy)}
+#wall-list{display:grid;grid-template-rows:repeat(var(--wall-rows,1),auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:2rem}
+.wall-player{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:48px;padding:.15rem .5rem;border-bottom:1px solid var(--line);break-inside:avoid}
+.wall-player.other-page{display:none}
+.wall-name,.wall-seat{font:700 clamp(1.05rem,1.7vw,1.65rem)/1.16 Georgia,serif;overflow-wrap:anywhere}
+.wall-seat{color:var(--burgundy);white-space:nowrap}
+.wall-detail{display:block;color:#594e42;font:500 .86rem/1.25 system-ui}
+.wall-controls{padding-top:1rem}
+@media(max-width:799px){#wall-list{grid-auto-flow:row;grid-template-rows:none}.wall-qr span{display:none}}
+@media print {
+ .event-card:not(.final-card),.event-links,.director-form{display:none!important}
+ .wall-mode body>*:not(#wall){display:none!important}
+ .wall-mode #wall{display:block!important;padding:0;min-height:0;background:white;color:black}
+ .wall-mode .wall-controls{display:none!important}
+ .wall-mode .wall-heading{border-bottom:1pt solid black}
+ .wall-mode .wall-heading h1{font-size:20pt}.wall-mode .wall-heading p{margin:1pt 0}.wall-mode .wall-qr img{width:42pt}
+ .wall-mode #wall-status{font-size:9pt;margin:3pt 0}
+ .wall-mode #wall-list{display:block;columns:2;column-gap:16pt}
+ .wall-mode .wall-player,.wall-mode .wall-player.other-page{display:flex;min-height:0;gap:3pt;padding:2.5pt 1pt;border-bottom:.5pt solid #bbb}
+ .wall-mode .wall-name,.wall-mode .wall-seat{font-size:10pt;color:black}.wall-mode .wall-detail{font-size:8pt}
+}
+body:has(#schedule[hidden]):has(#pairings[hidden]) #personal-round{display:none}
