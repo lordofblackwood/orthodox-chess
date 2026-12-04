@@ -2,8 +2,46 @@
 'use strict';
 const $=id=>document.getElementById(id);
 const times=[['11:00 AM','11:10 AM'],['11:45 AM','11:55 AM'],['12:30 PM','12:40 PM'],['1:15 PM','1:25 PM'],['2:00 PM','2:10 PM'],['2:45 PM','2:55 PM']];
-let snapshot=null, loaded=false, busy=false, lastError=false;
+let snapshot=null, busy=false, lastError=false;
 let relayConfigured=false, relayBackoffUntil=0;
+let activeConfig, savedAt = 0, queued = false;
+
+function currentSource(data) {
+ if (!activeConfig) return true;
+ return activeConfig.enabled && activeConfig.url
+  ? data.source === 'chess-caddy-published' && data.sourceUrl === activeConfig.url
+  : data.source !== 'chess-caddy-published';
+}
+function savedSnapshot() {
+ const record = window.GuideOffline.read('swiss');
+ if (!record) return null;
+ try {
+  const data = validate(record.value);
+  if (!currentSource(data) || !data.standings.every(p => typeof p?.name === 'string') ||
+      !data.rounds.every(r => r.games.every(g => typeof g?.white === 'string'))) return null;
+  if (data.source === 'chess-caddy-published' && !Number.isFinite(Date.parse(data.updatedAt))) return null;
+  return record;
+ } catch { return null; }
+}
+function newerThan(candidate, other) {
+ return candidate && candidate.source === other.source && candidate.sourceUrl === other.sourceUrl &&
+  Date.parse(candidate.updatedAt) > Date.parse(other.updatedAt);
+}
+function savedNotice() {
+ if (!lastError) return '';
+ if (!snapshot) return 'Tournament updates unavailable. Retrying…';
+ const stamp = Date.parse(snapshot.updatedAt) || savedAt;
+ return 'Saved copy · ' + window.GuideOffline.time(stamp) + ' · ' +
+  (navigator.onLine === false ? 'Offline' : 'Checking for a newer publication');
+}
+function showLastCopy() {
+ const stored = savedSnapshot();
+ if (stored && (!snapshot || newerThan(stored.value, snapshot))) {
+  snapshot = stored.value; savedAt = stored.savedAt;
+ }
+ lastError = true;
+ render();
+}
 const status=()=> snapshot?.source==='chess-caddy-published' ? 'Synced '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : snapshot?.source==='chess-caddy' ? 'Latest Chess Caddy export loaded.' : snapshot?.updatedAt ? 'Published '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : 'Pairings have not been published yet.';
 function row(target,values){const tr=document.createElement('tr');for(const value of values){const td=document.createElement('td');td.textContent=value??'—';tr.append(td)}target.append(tr)}
 function updateEventViews() {
@@ -12,15 +50,15 @@ function updateEventViews() {
  const games = latest ? (usesRoomPlan ? assignRooms(latest.games).games : latest.games.map(game => ({
   ...game, physicalBoard: game.board, room: game.room || snapshot.rooms?.[game.board]
  }))) : [];
- window.EventDay?.update(snapshot, latest, games, times, lastError);
+ window.EventDay?.update(snapshot, latest, games, times, savedNotice());
 }
 function render(){
  updateEventViews();
  const rounds=snapshot?.rounds||[], standings=snapshot?.standings||[];
  $('live-status').dataset.transport=snapshot?.transport||'github';
  $('standing-status').dataset.transport=snapshot?.transport||'github';
- $('live-status').textContent=(rounds.length?status():'Pairings have not been published yet.')+(lastError?' Connection interrupted; showing last available publication.':'');
- $('standing-status').textContent=(standings.length?status():'Standings have not been published yet.')+(lastError?' Connection interrupted; showing last available publication.':'');
+ $('live-status').textContent=savedNotice() || (rounds.length?status():'Pairings have not been published yet.');
+ $('standing-status').textContent=savedNotice() || (standings.length?status():'Standings have not been published yet.');
  $('round-control').hidden=!rounds.length;
  const select=$('round-select'), old=select.value, latest=String(rounds.at(-1)?.number??'');
  const followLatest=!old||old===select.dataset.latest;
@@ -332,8 +370,14 @@ async function getLatest(){
   if(!response.ok)throw Error('Configuration unavailable');
   config=await response.json();
  }catch{try{config=await readRepoFile('chesscaddy-source.json')}catch{
-  if(snapshot?.source==='chess-caddy-published')throw Error('Live configuration unavailable');
+  if(snapshot?.source==='chess-caddy-published' || savedSnapshot()?.value.source==='chess-caddy-published')throw Error('Live configuration unavailable');
  }}
+ if (config) {
+  activeConfig = config;
+  if (snapshot && !currentSource(snapshot)) {
+   snapshot = null; savedAt = 0; lastError = true; render();
+  }
+ }
  relayConfigured=Boolean(config?.enabled&&config.relayUrl);
  if(config?.enabled && config.url){
   if(relayConfigured&&Date.now()>=relayBackoffUntil){
@@ -354,12 +398,31 @@ async function refresh(){
  try{
   const next=await getLatest();
   // Once the native export has been loaded, never replace it with the old placeholder.
-  if(snapshot?.source==='chess-caddy'&&!['chess-caddy','chess-caddy-published'].includes(next.source))throw Error('Native export unavailable');
-  if(next.source!==snapshot?.source||next.source==='chess-caddy'||!snapshot?.updatedAt||(next.updatedAt&&Date.parse(next.updatedAt)>=Date.parse(snapshot.updatedAt)))snapshot=next;
-  lastError=false;loaded=true;render();
- }catch{lastError=true;if(loaded)render();else{updateEventViews();$('live-status').textContent=$('standing-status').textContent='Could not load tournament updates. Retrying automatically.'}}
- finally{busy=false}
+  const stored = savedSnapshot();
+  if ((snapshot || stored?.value)?.source === 'chess-caddy' &&
+      !['chess-caddy','chess-caddy-published'].includes(next.source)) throw Error('Native export unavailable');
+  if (stored && newerThan(stored.value, next) && (!snapshot || newerThan(stored.value,snapshot))) {
+   snapshot = stored.value; savedAt = stored.savedAt;
+  }
+  if (newerThan(snapshot, next)) {
+   lastError = true;
+  } else {
+   snapshot = next; savedAt = Date.now(); lastError = false;
+   window.GuideOffline.save('swiss', snapshot, savedAt);
+  }
+  render();
+ } catch { showLastCopy(); }
+ finally {
+  busy=false;
+  if (queued) {queued=false; refresh();}
+ }
 }
+function reconnect() {
+ relayBackoffUntil=0;
+ if (busy) queued=true;
+ else refresh();
+}
+
 $('round-select').addEventListener('change',renderPairings);$('player-search').addEventListener('input',renderPairings);
 $('standings-search').addEventListener('input', renderStandings);
 $('show-tiebreaks').addEventListener('change', event => {
@@ -369,5 +432,10 @@ function poll(){
  if(!document.hidden)refresh();
  setTimeout(poll,relayConfigured?8000:5000);
 }
-poll();document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+if (navigator.onLine === false) showLastCopy();
+poll();
+window.addEventListener('online', reconnect);
+window.addEventListener('offline', showLastCopy);
+window.addEventListener('pageshow', event => { if (event.persisted) reconnect(); });
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)reconnect()});
 })();

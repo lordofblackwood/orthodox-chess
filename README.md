@@ -29,3 +29,7 @@ Run `python3 -m unittest -v test_chesscaddy_sync.py`. The tests cover the publis
 Players can select **Remember me** on the event page. Their device follows the latest published round and physical board. Open **Upper Room display & print** from Live pairings for the alphabetical wall list. The print button includes every player, including byes, even when the screen is rotating between pages.
 
 After five completed Swiss rounds, **Standings → Championship** shows qualification and playoff pairings. **Tiebreakers → Organizer playoff controls** records drawn colors when needed, results, and the confirmed champion. Copy the generated publication, open the linked GitHub editor, replace `championship.json`, and commit to `main`. A repository writer must publish each update. The public panel checks the file every 20 seconds. Keep playoff games in this publication so they do not alter the five-round Swiss standings.
+
+## Install and offline use
+
+Visit the tournament guide online once. Its service worker saves the guide, scripts, styles and icons for offline reopening. Online navigation requests fresh files. Live feeds, configuration and playoff results bypass the service worker. The guide keeps a timestamped copy of the last successful Swiss and playoff publications on each device, labels it when used, and refreshes on reconnection. The chess clock keeps its own worker under `/clock/`.

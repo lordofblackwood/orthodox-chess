@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>New England Pan-Orthodox Chess Tournament | Rules</title><style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/rook-180.png"><meta name="theme-color" content="#642b2d"><meta name="apple-mobile-web-app-title" content="Orthodox Chess"><title>New England Pan-Orthodox Chess Tournament | Rules</title><style>
 :root{color-scheme:light;--ink:#131313;--gold:#c99425;--ochre:#d6a03a;--paper:#faf6ec;--burgundy:#642b2d;--line:#e1d7c1}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
 header{background:var(--paper);color:var(--ink);padding:2rem 1.2rem 1rem;text-align:center;border-bottom:3px solid var(--gold)}
@@ -61,6 +61,7 @@ h3{font-family:Georgia,serif;font-size:1.25rem;margin:1.45rem 0 .5rem}ol{padding
  #pairing-table .bye-row td{grid-column:1 / -1;background:transparent}
  .mobile-label{display:block;color:#514a40;font-size:.8rem;font-weight:550}
 }
+#install-guide{margin:.65rem auto;max-width:32rem}#install-guide button{font:inherit;padding:.4rem .75rem}body:has(#wall:not([hidden])) #install-guide{display:none}@media(display-mode:standalone){#install-guide{display:none}}@media print{#install-guide{display:none}}
 </style><link rel="stylesheet" href="event-day.css?v=1"></head><body><header><div><small>December 5, 2026 · Natick, MA</small><h1>New England Pan-Orthodox Chess Tournament</h1><p>St. Mark’s Coptic Orthodox Church • Player guide</p>
 <p class="arrival"><span><strong>Upper Room check-in</strong> · 10–11 AM</span><span><strong>Round 1</strong> · 11 AM</span></p>
 <nav aria-label="Tournament guide sections" id="guide-tabs"><a href="#schedule">Schedule</a><a href="#format">Format</a><a href="#basics">Playing rules</a><a href="#playoffs">Tiebreakers</a><a href="#pairings">Live pairings</a><a href="#standings">Standings</a></nav></div></header><main>
@@ -91,7 +92,7 @@ h3{font-family:Georgia,serif;font-size:1.25rem;margin:1.45rem 0 .5rem}ol{padding
  <div class="table-scroll"><table id="pairing-table" aria-label="Pairings for the selected round"><thead><tr><th scope="col">Board / room</th><th scope="col">White</th><th scope="col">Black</th><th scope="col">Result</th></tr></thead><tbody id="pairing-rows"></tbody></table></div>
  <details id="room-coverage" hidden><summary>Room proctors</summary><ul id="coverage-list"></ul></details>
 </div><p class="reference">Updates automatically after the organizer publishes results.</p></section>
-<section id="standings" data-tiebreaks="off"><article id="championship" class="event-card final-card"><h2>Championship</h2><div id="final-content">The championship follows five completed Swiss rounds.</div></article><h2>Swiss standings</h2><p id="standing-status" role="status">Checking for tournament updates…</p>
+<section id="standings" data-tiebreaks="off"><article id="championship" class="event-card final-card"><h2>Championship</h2><p id="playoff-data-status" class="reference" role="status" hidden></p><div id="final-content">The championship follows five completed Swiss rounds.</div></article><h2>Swiss standings</h2><p id="standing-status" role="status">Checking for tournament updates…</p>
 <div id="standings-tools" hidden>
  <label class="lookup">Find a player<input id="standings-search" type="search" placeholder="First or last name"></label>
  <label class="tiebreak-toggle"><input type="checkbox" id="show-tiebreaks" aria-controls="standing-table"> Show tiebreak scores</label>
@@ -103,7 +104,8 @@ h3{font-family:Georgia,serif;font-size:1.25rem;margin:1.45rem 0 .5rem}ol{padding
 </main><article id="wall" hidden aria-labelledby="wall-title">
 <div class="wall-heading"><div><p class="wall-event">New England Pan-Orthodox Chess Tournament</p><h1 id="wall-title">Upper Room pairings</h1><p id="wall-time"></p></div><div class="wall-qr"><img src="pairings-qr.png" width="100" height="100" alt="QR code for live pairings"><span>neorthodoxchess.site</span></div></div>
 <p id="wall-status">Checking for published pairings…</p><div id="wall-list"></div>
-<div class="wall-controls"><button type="button" id="wall-prev" hidden>Previous</button><span id="wall-page"></span><button type="button" id="wall-next" hidden>Next</button><button type="button" id="wall-rotate" hidden>Pause rotation</button><button type="button" id="wall-full">Full screen</button><button type="button" id="wall-print">Print round</button><a href="./#pairings">Exit display</a></div></article><footer>New England Pan-Orthodox Chess Tournament</footer><script>
+<div class="wall-controls"><button type="button" id="wall-prev" hidden>Previous</button><span id="wall-page"></span><button type="button" id="wall-next" hidden>Next</button><button type="button" id="wall-rotate" hidden>Pause rotation</button><button type="button" id="wall-full">Full screen</button><button type="button" id="wall-print">Print round</button><a href="./#pairings">Exit display</a></div></article><footer>New England Pan-Orthodox Chess Tournament
+<details id="install-guide"><summary>Install the tournament guide</summary><p>On iPhone or iPad, open this page in Safari, tap Share, then Add to Home Screen. On Android, choose Install app or Add to Home screen from the browser menu.</p><button type="button" id="install-app" hidden>Install app</button></details></footer><script>
 (()=> {
  const nav=document.querySelector('#guide-tabs');
  const tabs=[...nav.querySelectorAll('a')];
@@ -136,4 +138,4 @@ h3{font-family:Georgia,serif;font-size:1.25rem;margin:1.45rem 0 .5rem}ol{padding
  });
  window.addEventListener('hashchange',fromHash);window.addEventListener('popstate',fromHash);fromHash();
 })();
-</script><script src="championship.js?v=1"></script><script src="event-day.js?v=1"></script><script src="live.js?v=20261204-event1"></script></body></html>
+</script><script src="guide-pwa.js?v=1"></script><script src="championship.js?v=2"></script><script src="event-day.js?v=2"></script><script src="live.js?v=20261204-offline1"></script></body></html>

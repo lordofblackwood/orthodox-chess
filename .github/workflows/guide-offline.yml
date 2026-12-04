@@ -1,0 +1,31 @@
+name: Tournament guide offline checks
+on:
+  push:
+    paths: &guide_paths
+      - 'index.html'
+      - 'guide-pwa.js'
+      - 'sw.js'
+      - 'live.js'
+      - 'event-day.js'
+      - 'championship.js'
+      - 'manifest.webmanifest'
+      - 'icons/**'
+      - 'test_guide_offline.cjs'
+      - '.github/workflows/guide-offline.yml'
+  pull_request:
+    paths: *guide_paths
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser test driver
+        run: npm install --prefix "$RUNNER_TEMP/guide-test" --no-audit --no-fund --ignore-scripts playwright-core@1.57.0
+      - name: Test offline reopening and fresh results in Chrome
+        run: NODE_PATH="$RUNNER_TEMP/guide-test/node_modules" CHROME_BIN="$(command -v google-chrome)" node --test test_guide_offline.cjs

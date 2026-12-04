@@ -176,20 +176,44 @@
     } else box.append(make('p','Select two distinct qualifiers, including anyone above the cutoff.'));
     panel.append(box);
   }
-  let busy = false;
+  let busy = false, retry = false, lastChecked = 0;
+  const playoffStatus = document.getElementById('playoff-data-status');
+  function validPublication(value) {
+    return Array.isArray(value?.finalists) && value.finalists.every(n => typeof n === 'string') &&
+      Array.isArray(value.games) && value.games.every(g => g && typeof g.white === 'string' && typeof g.black === 'string') &&
+      (value.champion == null || typeof value.champion === 'string');
+  }
+  function usePublication(next) {
+    if (JSON.stringify(next) === JSON.stringify(publication)) return;
+    publication = next; draft = null; draw();
+    document.dispatchEvent(new Event('championship-publication'));
+  }
+  function showSavedPublication() {
+    const stored = window.GuideOffline.read('playoff');
+    if (stored && stored.savedAt > lastChecked && validPublication(stored.value)) {
+      usePublication(stored.value); lastChecked = stored.savedAt;
+    }
+    playoffStatus.hidden = false;
+    playoffStatus.textContent = lastChecked ? 'Saved playoff update · ' + window.GuideOffline.time(lastChecked) :
+      'Playoff updates unavailable. Retrying…';
+  }
   async function readPublication() {
     if (busy || document.hidden) return;
     busy = true;
     try {
-      const response = await fetch('championship.json', {cache:'no-store',signal:AbortSignal.timeout(6500)});
-      if (response.ok) {
-        const next = await response.json();
-        if (JSON.stringify(next) !== JSON.stringify(publication)) {
-          publication = next; draft = null; draw(); document.dispatchEvent(new Event('championship-publication'));
-        }
-      }
-    } catch { /* Keep the last successful publication. */ }
-    finally {busy = false;}
+      const response = await fetch('championship.json?ts=' + Date.now(), {cache:'no-store',signal:AbortSignal.timeout(6500)});
+      if (!response.ok) throw Error('Playoff update unavailable');
+      const next = await response.json();
+      if (!validPublication(next)) throw Error('Invalid playoff update');
+      usePublication(next);
+      lastChecked = Date.now();
+      window.GuideOffline.save('playoff', next, lastChecked);
+      playoffStatus.hidden = true;
+    } catch { showSavedPublication(); }
+    finally {
+      busy = false;
+      if (retry) { retry = false; readPublication(); }
+    }
   }
   function forPlayer(name) {
     const m = makeModel(snapshot, publication);
@@ -203,6 +227,10 @@
     return 'Playoff game ' + (m.games.indexOf(next)+1) + ': you play ' + (next.white === name ? 'White against ' + next.black : 'Black against ' + next.white) + '.';
   }
   window.ChessChampionship = {update, forPlayer};
+  if (navigator.onLine === false) showSavedPublication();
+  window.addEventListener('online', () => { if (busy) retry = true; else readPublication(); });
+  window.addEventListener('offline', showSavedPublication);
+  window.addEventListener('pageshow', event => { if (event.persisted) readPublication(); });
   readPublication();
   setInterval(readPublication, 20000);
   document.addEventListener('visibilitychange', readPublication);

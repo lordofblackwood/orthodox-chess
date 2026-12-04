@@ -6,7 +6,7 @@
   const form = byId('remember-form'), picker = byId('remember-name');
   const wall = byId('wall');
   let saved = '', selecting = false, rosterKey = '', cardKey = '';
-  let snap = null, round = null, games = [], times = [], failed = false;
+  let snap = null, round = null, games = [], times = [], connectionNotice = '';
   let listKey = '', page = 0, paused = false, pageCount = 1, nextTurn = 0;
   try { saved = localStorage.getItem(key) || ''; } catch { /* Storage is optional. */ }
   if (wallMode) {
@@ -83,7 +83,7 @@
         }
       }
     }
-    if (failed) lines.push([snap ? 'Connection interrupted. Showing the last available publication.' : 'Could not load the publication. Retrying…','personal-detail']);
+    if (connectionNotice) lines.push([connectionNotice,'personal-detail']);
     const content = JSON.stringify(lines);
     if (content !== cardKey) {
       cardKey = content;
@@ -116,8 +116,7 @@
     byId('wall-time').textContent = t ? 'Starts ' + t[0] + ' · Forfeit at ' + t[1] + ' ET' : '';
     const list = byId('wall-list'), entries = players();
     const status = byId('wall-status');
-    status.textContent = failed ? (snap ? 'Connection interrupted · Last available publication' : 'Could not load pairings. Retrying…') :
-      !round ? 'Waiting for the first published pairings.' : 'Find your last name';
+    status.textContent = connectionNotice || (!round ? 'Waiting for the first published pairings.' : 'Find your last name');
     byId('wall-print').disabled = !entries.length;
     const cols = innerWidth >= 800 ? 2 : 1;
     const rows = Math.max(1, Math.floor((innerHeight - list.getBoundingClientRect().top - 100) / 57));
@@ -158,9 +157,9 @@
   }
   document.addEventListener('championship-publication',personal);
   window.EventDay = {
-    update(snapshot, latest, assigned, schedule, error) {
+    update(snapshot, latest, assigned, schedule, notice) {
       const changedRound = round?.number !== latest?.number;
-      snap=snapshot; round=latest; games=assigned; times=schedule; failed=error;
+      snap=snapshot; round=latest; games=assigned; times=schedule; connectionNotice=notice;
       window.ChessChampionship.update(snapshot);
       if (wallMode) drawWall(changedRound);
       else personal();
