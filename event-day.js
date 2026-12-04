@@ -29,14 +29,29 @@
     selecting = false;
     try { if (name) localStorage.setItem(key,name); else localStorage.removeItem(key); } catch {}
     personal();
+    document.dispatchEvent(new Event('remembered-player-change'));
   }
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (picker.value) setChoice(picker.value);
+    if (picker.value) {
+      setChoice(picker.value);
+      byId('change-player').focus();
+    }
   });
   byId('change-player').onclick = () => {
-    if (selecting) { setChoice(''); return; }
+    picker.value = saved;
     selecting = true; personal(); picker.focus();
+  };
+  byId('cancel-player').onclick = () => {
+    selecting = false;
+    picker.value = saved;
+    personal();
+    byId('change-player').focus();
+  };
+  byId('forget-player').onclick = () => {
+    picker.value = '';
+    setChoice('');
+    picker.focus();
   };
   function personal() {
     const names = new Set((snap?.standings || []).map(p => p.name));
@@ -55,9 +70,9 @@
       picker.disabled = byId('remember-button').disabled = !sorted.length;
     }
     form.hidden = !!saved && !selecting;
-    const change = byId('change-player');
-    change.hidden = !saved;
-    change.textContent = selecting ? 'Forget player' : 'Change player';
+    byId('change-player').hidden = !saved || selecting;
+    byId('cancel-player').hidden = byId('forget-player').hidden = !selecting;
+    byId('personal-standing-link').hidden = selecting || !saved || !snap?.standings.some(p => p.name === saved);
     const lines = [];
     const schedule = times[Number(round?.number)-1];
     const nextTime = times[Number(round?.number)];
@@ -118,6 +133,7 @@
     const status = byId('wall-status');
     status.textContent = connectionNotice || (!round ? 'Waiting for the first published pairings.' : 'Find your last name');
     byId('wall-print').disabled = !entries.length;
+    byId('wall-page').hidden = !entries.length;
     const cols = innerWidth >= 800 ? 2 : 1;
     const rows = Math.max(1, Math.floor((innerHeight - list.getBoundingClientRect().top - 100) / 57));
     const size = rows * cols;
@@ -137,7 +153,12 @@
         return item;
       }));
     }
-    byId('wall-page').textContent = pageCount > 1 ? 'Page ' + (page+1) + ' of ' + pageCount : '';
+    if (entries.length) {
+      const first = surname(entries[page * size].name);
+      const last = surname(entries[Math.min((page + 1) * size, entries.length) - 1].name);
+      byId('wall-range').textContent = first === last ? first : first + '–' + last;
+      byId('wall-count').textContent = pageCount > 1 ? ' · Page ' + (page + 1) + ' of ' + pageCount : '';
+    }
     for (const id of ['wall-prev','wall-next','wall-rotate']) byId(id).hidden = pageCount < 2;
     byId('wall-rotate').textContent = paused ? 'Resume rotation' : 'Pause rotation';
     if (reset) nextTurn = Date.now()+14000;
@@ -157,6 +178,7 @@
   }
   document.addEventListener('championship-publication',personal);
   window.EventDay = {
+    get rememberedPlayer() { return saved; },
     update(snapshot, latest, assigned, schedule, notice) {
       const changedRound = round?.number !== latest?.number;
       snap=snapshot; round=latest; games=assigned; times=schedule; connectionNotice=notice;

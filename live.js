@@ -43,7 +43,6 @@ function showLastCopy() {
  render();
 }
 const status=()=> snapshot?.source==='chess-caddy-published' ? 'Synced '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : snapshot?.source==='chess-caddy' ? 'Latest Chess Caddy export loaded.' : snapshot?.updatedAt ? 'Published '+new Date(snapshot.updatedAt).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET.' : 'Pairings have not been published yet.';
-function row(target,values){const tr=document.createElement('tr');for(const value of values){const td=document.createElement('td');td.textContent=value??'—';tr.append(td)}target.append(tr)}
 function updateEventViews() {
  const latest = snapshot?.rounds.at(-1);
  const usesRoomPlan = ['chess-caddy', 'chess-caddy-published'].includes(snapshot?.source);
@@ -107,14 +106,27 @@ function setLookupMessage(element, message) {
 
 function renderStandings() {
  const standings = snapshot?.standings || [];
+ const remembered = window.EventDay?.rememberedPlayer;
  const query = matchName($('standings-search').value);
  const visible = standings.filter(player => matchName(player.name).includes(query));
  $('standings-tools').hidden = !standings.length;
+ $('jump-standing').hidden = !remembered || !standings.some(player => player.name === remembered);
  $('standing-table').hidden = !visible.length;
  const rows = $('standing-rows');
+ const restoreFocus = document.activeElement.id === 'my-standing';
  rows.replaceChildren();
  for (const player of visible) {
-  row(rows, [player.rank, player.name, player.points, player.buchholz, player.sonnebornBerger, player.buchholzCut1]);
+  const tr = rows.insertRow();
+  for (const value of [player.rank, player.name, player.points, player.buchholz, player.sonnebornBerger, player.buchholzCut1]) {
+   tr.insertCell().textContent = value ?? '—';
+  }
+  if (player.name === remembered) {
+   tr.id = 'my-standing';
+   tr.tabIndex = -1;
+   tr.cells[1].append(' ');
+   textPart(tr.cells[1], 'standing-you', 'You');
+   if (restoreFocus) tr.focus({preventScroll:true});
+  }
  }
  setLookupMessage($('standings-message'), standings.length && !visible.length
   ? 'No player matches that name in the standings. Try part of a first or last name.' : '');
@@ -425,6 +437,23 @@ function reconnect() {
 
 $('round-select').addEventListener('change',renderPairings);$('player-search').addEventListener('input',renderPairings);
 $('standings-search').addEventListener('input', renderStandings);
+document.addEventListener('remembered-player-change', renderStandings);
+function jumpToStanding(event) {
+ if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+ event.preventDefault();
+ if ($('standings').hidden) $('tab-standings').click();
+ if (!$('my-standing')) {
+  $('standings-search').value = '';
+  renderStandings();
+ }
+ const target = $('my-standing');
+ if (target) {
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'center'});
+ }
+}
+$('jump-standing').addEventListener('click', jumpToStanding);
+$('personal-standing-link').addEventListener('click', jumpToStanding);
 $('show-tiebreaks').addEventListener('change', event => {
  $('standings').dataset.tiebreaks = event.target.checked ? 'on' : 'off';
 });

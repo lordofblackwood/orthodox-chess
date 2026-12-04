@@ -7,6 +7,14 @@
 #remember-name{max-width:100%;min-width:min(15rem,100%)}
 .event-card button,.wall-controls button{font:600 .92rem/1.2 system-ui;padding:.65rem .9rem;border-radius:5px;border:1px solid #715c48;color:var(--burgundy);background:#fffaf2;cursor:pointer}
 .event-actions button,.director-form button{background:var(--burgundy);color:white}
+.event-actions #cancel-player,.event-actions #forget-player{background:transparent;color:var(--burgundy)}
+.event-actions #forget-player{border-color:transparent;text-decoration:underline}
+#personal-standing-link,#jump-standing{display:inline-block;padding:.45rem 0;color:var(--burgundy);font-weight:650}
+#jump-standing[hidden]{display:none}
+#standing-table #my-standing td{background:#f5ead0}
+#my-standing td:first-child{box-shadow:inset 4px 0 var(--burgundy);padding-left:.65rem}
+#my-standing:focus-visible{outline:2px solid var(--burgundy);outline-offset:-2px}
+.standing-you{display:inline-block;color:var(--burgundy);font-size:.8em;font-weight:700}
 .event-card :is(button,select,textarea):focus-visible,.wall-controls :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .event-card button:disabled,.wall-controls button:disabled{opacity:.55;cursor:default}
 .event-card [hidden],#wall[hidden],.wall-controls [hidden]{display:none!important}
@@ -30,6 +38,8 @@
 .wall-qr{display:grid;justify-items:center;font-size:.75rem;padding-bottom:.25rem}
 .wall-qr img{width:clamp(65px,8vw,100px);height:auto;image-rendering:pixelated}
 #wall-status{font-weight:650;color:var(--burgundy)}
+#wall-page{margin:.25rem 0 .6rem;min-height:1.2em;font-size:clamp(1.6rem,3vw,2.8rem);line-height:1.2;overflow-wrap:anywhere}
+#wall-count{font:600 .67em/1.2 system-ui;color:#594e42;white-space:nowrap}
 #wall-list{display:grid;grid-template-rows:repeat(var(--wall-rows,1),auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:2rem}
 .wall-player{display:flex;align-items:center;justify-content:space-between;gap:.75rem;min-height:48px;padding:.15rem .5rem;border-bottom:1px solid var(--line);break-inside:avoid}
 .wall-player.other-page{display:none}
@@ -39,6 +49,7 @@
 .wall-controls{padding-top:1rem}
 @media(max-width:799px){#wall-list{grid-auto-flow:row;grid-template-rows:none}.wall-qr span{display:none}}
 @media print {
+ #wall-page,#jump-standing,#personal-standing-link{display:none!important}
  .event-card:not(.final-card),.event-links,.director-form{display:none!important}
  .wall-mode body>*:not(#wall){display:none!important}
  .wall-mode #wall{display:block!important;padding:0;min-height:0;background:white;color:black}
