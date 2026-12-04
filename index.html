@@ -9,7 +9,6 @@ small{display:inline-block;background:var(--ochre);color:var(--ink);padding:.5re
 h1,h2{font-family:Georgia,'Times New Roman',serif;line-height:1.1}h1{font-size:clamp(2rem,7vw,3.4rem);margin:.8rem 0;letter-spacing:-.025em}h2{font-size:1.8rem;margin:0 0 .8rem}
 main{padding:1.2rem}section{background:#fffaf1;border:1px solid var(--line);border-top:3px solid var(--gold);border-radius:12px;padding:1.4rem;margin:1rem 0;scroll-margin-top:1rem}
 p{margin:.5rem 0}ul{padding-left:1.3rem}li{margin:.5rem 0}li::marker{color:var(--gold)}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-top:1.5rem}.stats div{border:1.5px solid var(--gold);border-radius:8px;padding:.7rem .35rem;text-align:center;font-size:.85rem}.stats strong{display:block;font:700 clamp(1.2rem,5vw,1.5rem)/1.3 Georgia,serif}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:.65rem .25rem;border-bottom:1px solid var(--line)}th{font-size:.83rem;background:var(--ochre)}td:last-child{color:var(--burgundy);font-weight:650}tbody tr:nth-child(even){background:#f5efe1}
 aside{background:#f5ead0;border-left:4px solid var(--gold);padding:1rem;margin:1rem 0;border-radius:4px}aside strong{color:var(--burgundy)}
 footer{padding:1rem 1rem 2.5rem;text-align:center;font-size:.9rem;border-top:2px solid var(--gold)}footer::after{content:"";display:block;height:24px;margin:1rem auto 0;opacity:.3;background:conic-gradient(#b9b5a9 25%,transparent 0 50%,#b9b5a9 0 75%,transparent 0) 0 0/24px 24px}
@@ -26,18 +25,77 @@ h3{font-family:Georgia,serif;font-size:1.25rem;margin:1.45rem 0 .5rem}ol{padding
 @media(max-width:420px){#guide-tabs a{font-size:.75rem;padding:.7rem .2rem}}
 @media print{#guide-tabs{display:none}section[hidden]{display:block}main{min-height:0}}
 :is(input,select){font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--gold);border-radius:6px;padding:.6rem}#player-search{display:block;width:100%;margin:.4rem 0 1rem}.table-scroll{overflow-x:auto}#round-time{font-weight:650;color:var(--burgundy)}#pairings td,#standings td{vertical-align:top;overflow-wrap:anywhere}#standings th{white-space:nowrap}#standings [hidden],#round-control[hidden]{display:none}
-</style></head><body><header><div><small>December 5, 2026 · Natick, MA</small><h1>New England Pan-Orthodox Chess Tournament</h1><p>St. Mark’s Coptic Orthodox Church • Player guide</p><div class="stats"><div><strong>5</strong> rounds</div><div><strong>15+0</strong> rapid</div><div><strong>10 min</strong> grace period</div></div><nav aria-label="Tournament guide sections" id="guide-tabs"><a href="#schedule">Schedule</a><a href="#format">Format</a><a href="#basics">Playing rules</a><a href="#playoffs">Tiebreakers</a><a href="#pairings">Live pairings</a><a href="#standings">Standings</a></nav></div></header><main>
+.arrival{display:flex;justify-content:center;flex-wrap:wrap;gap:.4rem 1.4rem;margin:.85rem 0 0;color:var(--burgundy)}
+.arrival span{white-space:nowrap}
+.lookup{display:block;font-weight:650;margin-top:1rem}
+.lookup input{display:block;width:100%;margin:.3rem 0 .8rem;font-weight:400}
+#round-time{margin:.45rem 0}
+.pairing-place,.bye-name{display:block;color:var(--ink);font-weight:700}
+.pairing-detail{display:block;color:#514a40;font-size:.86em}
+.mobile-label{display:none}
+.lookup-message,.bye-row td{background:#f5ead0;padding:.75rem;color:var(--ink);font-weight:400}
+.lookup-message[hidden],#standings-tools[hidden],#pairing-table[hidden]{display:none}
+#room-coverage{margin:.85rem 0}
+#room-coverage ul{margin:.35rem 0}
+.tiebreak-toggle{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;cursor:pointer}
+.tiebreak-toggle input{width:1.1rem;height:1.1rem;accent-color:var(--burgundy)}
+#standing-table th:first-child,#standing-table th:nth-child(3){width:1%;white-space:nowrap}
+#standing-table :is(th,td):nth-child(n+3){text-align:right;padding-inline:.55rem}
+#standing-table td:nth-child(3){color:var(--burgundy);font-weight:700}
+#standing-table td:nth-child(n+4){color:var(--ink);font-weight:400}
+#standings[data-tiebreaks="off"] #standing-table :is(th,td):nth-child(n+4){display:none}
+#standings[data-tiebreaks="off"] .tiebreak-key{display:none}
+@media(max-width:540px){
+ header{padding:1rem .75rem .75rem}
+ header>div::before{font-size:1.35rem;margin-bottom:.6rem;padding-bottom:.25rem}
+ .arrival{gap:.2rem .85rem;font-size:.92rem}
+ #pairing-table,#pairing-table tbody{display:block}
+ #pairing-table[hidden]{display:none}
+ #pairing-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #pairing-table tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.5rem .75rem;padding:.7rem;border:1px solid var(--line);border-radius:7px;margin:.6rem 0}
+ #pairing-table td{border:0;padding:0}
+ #pairing-table .game-row td:first-child{grid-column:1;grid-row:1}
+ #pairing-table .game-row td:last-child{grid-column:2;grid-row:1;text-align:right}
+ #pairing-table .game-row td:nth-child(2){grid-column:1;grid-row:2}
+ #pairing-table .game-row td:nth-child(3){grid-column:2;grid-row:2}
+ #pairing-table .bye-row td{grid-column:1 / -1;background:transparent}
+ .mobile-label{display:block;color:#514a40;font-size:.8rem;font-weight:550}
+}
+</style></head><body><header><div><small>December 5, 2026 · Natick, MA</small><h1>New England Pan-Orthodox Chess Tournament</h1><p>St. Mark’s Coptic Orthodox Church • Player guide</p>
+<p class="arrival"><span><strong>Upper Room check-in</strong> · 10–11 AM</span><span><strong>Round 1</strong> · 11 AM</span></p>
+<nav aria-label="Tournament guide sections" id="guide-tabs"><a href="#schedule">Schedule</a><a href="#format">Format</a><a href="#basics">Playing rules</a><a href="#playoffs">Tiebreakers</a><a href="#pairings">Live pairings</a><a href="#standings">Standings</a></nav></div></header><main>
 <section id="schedule"><h2>Round schedule</h2><p>All times are local (Eastern Time). Check-in is 10–11 AM.</p><table><thead><tr><th>Round</th><th>Start</th><th>Forfeit at</th></tr></thead><tbody><tr><td>Round 1</td><td>11:00 AM</td><td>11:10 AM</td></tr><tr><td>Round 2</td><td>11:45 AM</td><td>11:55 AM</td></tr><tr><td>Round 3</td><td>12:30 PM</td><td>12:40 PM</td></tr><tr><td>Round 4</td><td>1:15 PM</td><td>1:25 PM</td></tr><tr><td>Round 5</td><td>2:00 PM</td><td>2:10 PM</td></tr><tr><td>Playoff*</td><td>2:45 PM</td><td>2:55 PM</td></tr></tbody></table><p>*Only if needed. Awards follow the final games.</p><aside><strong>Arrive before the deadline.</strong> If you arrive 10 minutes late, you forfeit. Games started within the grace period retain the full time control. For blitz playoffs the deadline applies to playoff check-in, not individual games.</aside></section>
 <section id="format"><h2>How the tournament works</h2><ul><li><strong>Swiss format:</strong> everyone plays five rounds; a loss does not eliminate you. You are generally paired with someone near your score.</li><li><strong>15+0 rapid:</strong> each player has 15 minutes for the entire game, with no extra time per move.</li><li><strong>Scoring:</strong> a win earns 1 point, a draw ½ point, and a loss 0 points.</li><li>Before each round, check your opponent, color, board number and room assignment. Report your result to the organizer after your game.</li></ul><p>This is an unrated community tournament.</p></section>
 <section id="basics"><h2>Your first tournament</h2><p>Never used a chess clock? No problem. Ask an organizer for a demonstration before Round 1.</p>
-<h3>Using the clock</h3><ol><li>Check that both players have 15 minutes before starting a rapid game (5 minutes for blitz).</li><li>Black starts White’s clock when the game begins. White moves first.</li><li>Make your move, then press your side of the clock with the same hand. Your opponent’s time now runs.</li><li>If a clock reaches zero, alert the organizer. Normally the player who runs out of time loses, unless the opponent cannot possibly checkmate.</li></ol>
-<h3>At the board</h3><ul><li><strong>Touch-move:</strong> if you deliberately touch your own piece, you must move it if legal. If you deliberately touch an opponent’s piece, capture it if legal. To straighten a piece, say “adjust” first, on your turn.</li><li>Use one hand for each move, including castling and captures. Do not undo moves once released on a legal square.</li><li><strong>Illegal move or clock problem?</strong> Pause the clocks and call an organizer promptly, before making another move. Do not change the clock settings or decide penalties yourselves.</li><li>No phones, smartwatches, engines, notes, or outside advice during a game. Keep conversations quiet and do not help other players.</li><li>You do not need to write down your moves.</li></ul>
-<h3>Ending a game</h3><ul><li><strong>Win:</strong> checkmate, resignation, or a valid win on time. Never capture the king.</li><li><strong>Draw:</strong> both players agree, stalemate, or another valid draw under chess rules. Ask an organizer if you are unsure about repetition, the 50-move rule, or insufficient mating material.</li><li>Confirm the result together and report it before leaving. If you disagree, leave the position as it is and call an organizer.</li></ul>
+<h3>Who starts the clock?</h3>
+<p><strong>Black starts White’s clock. White moves first.</strong> Before starting, check that each clock shows 15 minutes for rapid or 5 minutes for blitz. After each move, press your side of the clock with the hand you used to move.</p>
+<h3>When should I call an organizer?</h3>
+<p><strong>Pause the clocks</strong> for an illegal move or a clock problem. Call an organizer before another move is played. Leave the clock settings and penalties to the organizer.</p>
+<p>If a clock reaches zero, alert the organizer. Normally the player who runs out of time loses, unless the opponent cannot possibly checkmate.</p>
+<h3>Who gets the result?</h3>
+<p><strong>Confirm the result with your opponent, then tell the organizer before you leave.</strong> If you disagree, leave the position as it is and call an organizer.</p>
+<h3>At the board</h3><ul><li><strong>Touch-move:</strong> if you deliberately touch your own piece, you must move it if legal. If you deliberately touch an opponent’s piece, capture it if legal. To straighten a piece, say “adjust” first, on your turn.</li><li>Use one hand for each move, including castling and captures. Do not undo moves once released on a legal square.</li><li>No phones, smartwatches, engines, notes, or outside advice during a game. Keep conversations quiet and do not help other players.</li><li>You do not need to write down your moves.</li></ul>
+<h3>How a game ends</h3><ul><li><strong>Win:</strong> checkmate, resignation, or a valid win on time. Never capture the king.</li><li><strong>Draw:</strong> both players agree, stalemate, or another valid draw under chess rules. Ask an organizer if you are unsure about repetition, the 50-move rule, or insufficient mating material.</li></ul>
 <aside><strong>Be a good sport.</strong> Welcome your opponent, play fairly, and respect the organizer’s decisions. If you need to leave early or miss a round, tell the organizer before pairings are made.</aside>
 <p class="reference">For reference: <a href="https://handbook.fide.com/chapter/e012023">FIDE Laws of Chess</a>. Our published schedule and playoff rules are specific to this unrated event.</p></section>
 <section id="playoffs"><h2>How we determine the winner</h2><p>The player with the most points after five rounds wins. If first place is tied:</p><ul><li><strong>2 players:</strong> one 15+0 rapid game. Reverse colors if they met earlier; otherwise assign colors randomly.</li><li><strong>3 players:</strong> a 5+0 blitz round-robin. Three games total. Each player plays each of the other two players once, with one game as White and one as Black.</li><li><strong>4 or more players:</strong> the top two by Buchholz play one 15+0 rapid game, using the same color rules.</li></ul><aside><strong>Still tied after the playoff?</strong> The higher original Swiss Buchholz score wins the tie. In a two-player playoff, the lower-ranked player must win outright; a draw favors the higher-ranked player.</aside><p>For other placements, use Buchholz, except where playoff results determine the order. If Buchholz is equal, compare Sonneborn–Berger (results against stronger opponents), then Buchholz Cut 1. This same order is used whenever players must be ranked by Buchholz, including playoff qualification and remaining playoff ties.</p><details><summary><strong>What does Buchholz mean?</strong></summary><p>Buchholz adds up the final scores of your opponents, rewarding stronger opposition. Sonneborn–Berger adds the final scores of opponents you beat and half the final scores of opponents you drew. Buchholz Cut 1 excludes your lowest opponent score.</p></details></section>
-<section id="pairings"><h2>Live pairings</h2><p id="live-status" role="status">Checking for tournament updates…</p><div id="round-control" hidden><label for="round-select">Round</label> <select id="round-select"></select><p id="round-time"></p><label for="player-search">Find your name</label><input id="player-search" type="search" placeholder="Search player name"><div class="table-scroll"><table><thead><tr><th>Board / room</th><th>White</th><th>Black</th><th>Result</th></tr></thead><tbody id="pairing-rows"></tbody></table></div></div><p class="reference">Updates automatically after the organizer publishes results.</p></section>
-<section id="standings"><h2>Swiss standings</h2><p id="standing-status" role="status">Checking for tournament updates…</p><div class="table-scroll"><table id="standing-table" hidden><thead><tr><th>Rank</th><th>Player</th><th>Pts</th><th>BH</th><th>SB</th><th>BH−1</th></tr></thead><tbody id="standing-rows"></tbody></table></div><p class="reference">BH = Buchholz; SB = Sonneborn–Berger; BH−1 = Buchholz Cut 1. Swiss standings do not replace championship playoff results.</p></section>
+<section id="pairings"><h2>Live pairings</h2><p id="live-status" role="status">Checking for tournament updates…</p>
+<div id="round-control" hidden>
+ <label for="round-select">Round</label> <select id="round-select"></select><p id="round-time"></p>
+ <label class="lookup">Find your name<input id="player-search" type="search" placeholder="First or last name"></label>
+ <p id="pairing-message" class="lookup-message" role="status" hidden></p>
+ <div class="table-scroll"><table id="pairing-table" aria-label="Pairings for the selected round"><thead><tr><th scope="col">Board / room</th><th scope="col">White</th><th scope="col">Black</th><th scope="col">Result</th></tr></thead><tbody id="pairing-rows"></tbody></table></div>
+ <details id="room-coverage" hidden><summary>Room proctors</summary><ul id="coverage-list"></ul></details>
+</div><p class="reference">Updates automatically after the organizer publishes results.</p></section>
+<section id="standings" data-tiebreaks="off"><h2>Swiss standings</h2><p id="standing-status" role="status">Checking for tournament updates…</p>
+<div id="standings-tools" hidden>
+ <label class="lookup">Find a player<input id="standings-search" type="search" placeholder="First or last name"></label>
+ <label class="tiebreak-toggle"><input type="checkbox" id="show-tiebreaks" aria-controls="standing-table"> Show tiebreak scores</label>
+</div>
+<p id="standings-message" class="lookup-message" role="status" hidden></p>
+<div class="table-scroll"><table id="standing-table" hidden><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th><th scope="col">BH</th><th scope="col">SB</th><th scope="col">BH−1</th></tr></thead><tbody id="standing-rows"></tbody></table></div>
+<p class="reference tiebreak-key">BH = Buchholz · SB = Sonneborn–Berger · BH−1 = Buchholz Cut 1</p>
+<p class="reference">Swiss standings do not replace championship playoff results.</p></section>
 </main><footer>New England Pan-Orthodox Chess Tournament</footer><script>
 (()=> {
  const nav=document.querySelector('#guide-tabs');
@@ -71,4 +129,4 @@ h3{font-family:Georgia,serif;font-size:1.25rem;margin:1.45rem 0 .5rem}ol{padding
  });
  window.addEventListener('hashchange',fromHash);window.addEventListener('popstate',fromHash);fromHash();
 })();
-</script><script src="live.js?v=20261203-4"></script></body></html>
+</script><script src="live.js?v=20261204-1"></script></body></html>

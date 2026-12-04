@@ -13,15 +13,13 @@ function render(){
  $('live-status').textContent=(rounds.length?status():'Pairings have not been published yet.')+(lastError?' Connection interrupted; showing last available publication.':'');
  $('standing-status').textContent=(standings.length?status():'Standings have not been published yet.')+(lastError?' Connection interrupted; showing last available publication.':'');
  $('round-control').hidden=!rounds.length;
- $('standing-table').hidden=!standings.length;
  const select=$('round-select'), old=select.value, latest=String(rounds.at(-1)?.number??'');
  const followLatest=!old||old===select.dataset.latest;
  select.replaceChildren();
  for(const r of rounds){const o=document.createElement('option');o.value=String(r.number);o.textContent=r.label||'Round '+r.number;select.append(o)}
  select.value=followLatest?latest:rounds.some(r=>String(r.number)===old)?old:latest;select.dataset.latest=latest;
  renderPairings();
- $('standing-rows').replaceChildren();
- for(const p of standings)row($('standing-rows'),[p.rank,p.name,p.points,p.buchholz,p.sonnebornBerger,p.buchholzCut1]);
+ renderStandings();
 }
 // Physical board layout. Chess Caddy board numbers are never changed.
 const roomPlan=[
@@ -55,24 +53,94 @@ function assignRooms(games){
  const assigned=playing.map(g=>({...g,...assigns.get(g)})).sort((a,b)=>(a.physicalBoard??Infinity)-(b.physicalBoard??Infinity)||Number(a.board)-Number(b.board));
  return {games:[...assigned,...byes],coverage,overflow:assigned.some(g=>g.physicalBoard==null)};
 }
-function renderPairings(){
- const round=snapshot?.rounds.find(r=>String(r.number)===$('round-select').value);
- const tbody=$('pairing-rows');tbody.replaceChildren();if(!round){$('room-coverage').hidden=true;return}
- const t=times[Number(round.number)-1];$('round-time').textContent=t?'Starts '+t[0]+' · Forfeit at '+t[1]+' ET':'See organizer for start time.';
- const q=matchName($('player-search').value);
- const plan=['chess-caddy','chess-caddy-published'].includes(snapshot.source)?assignRooms(round.games):null;
- const coverage=$('room-coverage');coverage.hidden=!plan;
- if(plan){
-  const labels=plan.coverage.map(c=>c.room+': '+(c.proctor||'⚠ No proctor assigned')+(c.kind==='bye'?' (bye)':''));
-  coverage.textContent=labels.join(' · ')+(plan.overflow?' · ⚠ Not enough physical boards; contact organizer.':'');
+function setLookupMessage(element, message) {
+ element.hidden = !message;
+ if (element.textContent !== message) element.textContent = message;
+}
+
+function renderStandings() {
+ const standings = snapshot?.standings || [];
+ const query = matchName($('standings-search').value);
+ const visible = standings.filter(player => matchName(player.name).includes(query));
+ $('standings-tools').hidden = !standings.length;
+ $('standing-table').hidden = !visible.length;
+ const rows = $('standing-rows');
+ rows.replaceChildren();
+ for (const player of visible) {
+  row(rows, [player.rank, player.name, player.points, player.buchholz, player.sonnebornBerger, player.buchholzCut1]);
  }
- for(const g of plan?.games||round.games){
-  if(q&&!matchName([g.white,g.black].join(' ')).includes(q))continue;
-  const room=g.room||snapshot.rooms?.[g.board]||'Room TBA';
-  const board=g.board==null?'Bye':plan?(g.physicalBoard==null?'Unassigned':('Board '+g.physicalBoard+' · '+room))+' (Game '+g.board+')':g.board+' · '+room;
-  row(tbody,[board,g.white||'—',g.black||'Bye',g.result||'Pending']);
+ setLookupMessage($('standings-message'), standings.length && !visible.length
+  ? 'No player matches that name in the standings. Try part of a first or last name.' : '');
+}
+
+function textPart(cell, className, text) {
+ const part = document.createElement('span');
+ part.className = className;
+ part.textContent = text;
+ cell.append(part);
+ return part;
+}
+
+function renderGame(tbody, game, usesPhysicalBoards) {
+ const tr = tbody.insertRow();
+ if (game.board == null && matchName(game.black) === 'bye') {
+  tr.className = 'bye-row';
+  const cell = tr.insertCell();
+  cell.colSpan = 4;
+  textPart(cell, 'bye-name', game.white);
+  const award = game.result && game.result !== 'Pending' ? ' · ' + game.result : '';
+  cell.append('Bye' + award + '. You sit out this round.');
+  return;
  }
- if(!tbody.children.length)row(tbody,['—','No matching players','—','—']);
+ tr.className = 'game-row';
+ const place = tr.insertCell();
+ const board = usesPhysicalBoards ? game.physicalBoard : game.board;
+ const room = game.room || snapshot.rooms?.[game.board] || 'Room TBA';
+ textPart(place, 'pairing-place', board == null ? 'Ask an organizer for your board' : 'Board ' + board);
+ const detail = [];
+ if (board != null) detail.push(room);
+ if (usesPhysicalBoards && game.board != null) detail.push('Game ' + game.board);
+ if (detail.length) textPart(place, 'pairing-detail', detail.join(' · '));
+ for (const [label, value] of [['White', game.white], ['Black', game.black], ['Result', game.result || 'Pending']]) {
+  const cell = tr.insertCell();
+  textPart(cell, 'mobile-label', label).setAttribute('aria-hidden', 'true');
+  cell.append(value || '—');
+ }
+}
+
+function renderPairings() {
+ const round = snapshot?.rounds.find(r => String(r.number) === $('round-select').value);
+ const tbody = $('pairing-rows');
+ tbody.replaceChildren();
+ if (!round) return;
+ const time = times[Number(round.number) - 1];
+ $('round-time').textContent = time ? 'Starts ' + time[0] + ' · Forfeit at ' + time[1] + ' ET' : 'See organizer for start time.';
+ const query = matchName($('player-search').value);
+ const plan = ['chess-caddy','chess-caddy-published'].includes(snapshot.source) ? assignRooms(round.games) : null;
+ $('room-coverage').hidden = !plan;
+ if (plan) {
+  const list = $('coverage-list');
+  list.replaceChildren();
+  for (const coverage of plan.coverage) {
+   const item = document.createElement('li');
+   item.textContent = coverage.room + ' · ' + (coverage.proctor || 'No proctor assigned') + (coverage.kind === 'bye' ? ' (bye)' : '');
+   list.append(item);
+  }
+  if (plan.overflow) {
+   const item = document.createElement('li');
+   item.textContent = 'More games than assigned boards. Contact the organizer.';
+   list.append(item);
+  }
+ }
+ for (const game of plan?.games || round.games) {
+  if ([game.white, game.black].some(name => matchName(name).includes(query))) renderGame(tbody, game, Boolean(plan));
+ }
+ $('pairing-table').hidden = !tbody.rows.length;
+ const roundLabel = $('round-select').selectedOptions[0].textContent;
+ let message = '';
+ if (!round.games.length) message = 'No games have been published for ' + roundLabel + ' yet.';
+ else if (!tbody.rows.length) message = 'No player matches that name in ' + roundLabel + '. Try a shorter name or check the round.';
+ setLookupMessage($('pairing-message'), message);
 }
 // Published Chess Caddy snapshots are primary; exports remain the manual fallback.
 const exportNames=['New England Pan-Orthodox Chess Tournament.json','NE_Pan_Orthodox_Chess_Tournament_Clean.json','tournament.json'];
@@ -193,7 +261,7 @@ function parseRelayPublication(payload,sourceUrl){
   for(const bye of section.querySelectorAll('.bye')){
    const value=publicText(bye);
    for(const name of points.keys()){
-    const escaped=name.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\async function readLiveSnapshot(config){');
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     if(played.has(name)||!new RegExp('(^|[^\\p{L}\\p{N}])'+escaped+'($|[^\\p{L}\\p{N}])','u').test(value))continue;
     const half=/½|half.point|0[.]5/i.test(value);
     games.push({board:null,white:name,black:'Bye',result:half?'½ point':'1 point',score:null});
@@ -283,8 +351,11 @@ async function refresh(){
  }catch{lastError=true;if(loaded)render();else{$('live-status').textContent=$('standing-status').textContent='Could not load tournament updates. Retrying automatically.'}}
  finally{busy=false}
 }
-const coverage=document.createElement('aside');coverage.id='room-coverage';coverage.hidden=true;coverage.setAttribute('role','status');$('round-time').after(coverage);
 $('round-select').addEventListener('change',renderPairings);$('player-search').addEventListener('input',renderPairings);
+$('standings-search').addEventListener('input', renderStandings);
+$('show-tiebreaks').addEventListener('change', event => {
+ $('standings').dataset.tiebreaks = event.target.checked ? 'on' : 'off';
+});
 function poll(){
  if(!document.hidden)refresh();
  setTimeout(poll,relayConfigured?8000:5000);
