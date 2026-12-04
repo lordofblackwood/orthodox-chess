@@ -3,7 +3,19 @@
   "source": "chess-caddy-published",
   "sourceUrl": "https://chesscaddy.com/t/577uy4rb",
   "tournamentName": "New England Pan-Orthodox Chess Tournament",
-  "rounds": [],
+  "rounds": [
+    {
+      "number": 1,
+      "games": [
+        {
+          "board": 1,
+          "white": "Mica Khalil",
+          "black": "Angelos Boules",
+          "result": "Pending"
+        }
+      ]
+    }
+  ],
   "standings": [
     {
       "rank": 1,
@@ -23,5 +35,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-03T23:30:27.901526+00:00"
+  "updatedAt": "2026-12-04T16:49:45.765995+00:00"
 }
