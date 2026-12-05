@@ -96,8 +96,8 @@ h3{font-family:Georgia,serif;font-size:1.25rem;margin:1.45rem 0 .5rem}ol{padding
  <label class="lookup">Find your name<input id="player-search" type="search" placeholder="First or last name"></label>
  <p id="pairing-message" class="lookup-message" role="status" hidden></p>
  <div class="table-scroll"><table id="pairing-table" aria-label="Pairings for the selected round"><thead><tr><th scope="col">Board / room</th><th scope="col">White</th><th scope="col">Black</th><th scope="col">Result</th></tr></thead><tbody id="pairing-rows"></tbody></table></div>
- <details id="room-coverage" hidden><summary>Room proctors</summary><ul id="coverage-list"></ul></details>
-</div><p class="reference">Updates automatically after the organizer publishes results.</p></section>
+</div>
+<details id="room-coverage"><summary id="coverage-heading">Rooms and usual proctors</summary><ul id="coverage-list"></ul><p>When two regular proctors play each other, Philip Gaetano covers the room they leave open.</p></details><p class="reference">Updates automatically after the organizer publishes results.</p></section>
 <section id="standings" data-tiebreaks="off"><article id="championship" class="event-card final-card"><h2>Championship</h2><p id="playoff-data-status" class="reference" role="status" hidden></p><div id="final-content">The championship follows five completed Swiss rounds.</div></article><h2>Swiss standings</h2><p id="standing-status" role="status">Checking for tournament updates…</p>
 <div id="standings-tools" hidden>
  <a id="jump-standing" href="#standings" hidden>Jump to my standing</a>
@@ -147,4 +147,4 @@ h3{font-family:Georgia,serif;font-size:1.25rem;margin:1.45rem 0 .5rem}ol{padding
  });
  window.addEventListener('hashchange',fromHash);window.addEventListener('popstate',fromHash);fromHash();
 })();
-</script><script src="guide-pwa.js?v=1"></script><script src="championship.js?v=2"></script><script src="event-day.js?v=3"></script><script src="live.js?v=20261204-player2"></script></body></html>
+</script><script src="guide-pwa.js?v=1"></script><script src="championship.js?v=2"></script><script src="event-day.js?v=3"></script><script src="live.js?v=20261205-rooms"></script></body></html>

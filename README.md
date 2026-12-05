@@ -14,7 +14,7 @@ The **Chess Caddy tournament sync** GitHub Actions workflow is scheduled for Dec
 - **Live**: starts polling on the event day. Use this to restart the relay if needed.
 - Do not publish sample or practice game results to the event's real publication.
 
-The website continues to map the three designated proctors to separate physical boards; original Chess Caddy board numbers, colors and game results are retained.
+Room 1 has boards 1–6 (Angelos Boules), Room 2 has boards 7–10 (Othon Pagounes), and Room 3 has boards 11–16 (Mica Khalil). When two of them play each other, their game stays in the lower-numbered home room. Philip Gaetano covers the other room and plays there if paired. If Philip is playing the third regular proctor in the same round, the room list flags where another proctor is needed. The original Chess Caddy game number appears alongside the physical board.
 
 ## Manual fallback
 
