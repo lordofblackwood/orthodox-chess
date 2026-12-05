@@ -71,6 +71,14 @@
     },
     {
       "rank": 1,
+      "name": "Solomey Alemseged",
+      "points": 0,
+      "buchholz": 0,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 0
+    },
+    {
+      "rank": 1,
       "name": "Youhanna Bebawy",
       "points": 0,
       "buchholz": 0,
@@ -79,5 +87,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T15:18:55.027106+00:00"
+  "updatedAt": "2026-12-05T15:19:17.757707+00:00"
 }
