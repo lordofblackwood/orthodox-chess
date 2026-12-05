@@ -39,6 +39,14 @@
     },
     {
       "rank": 1,
+      "name": "Felix Kaddis",
+      "points": 0,
+      "buchholz": 0,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 0
+    },
+    {
+      "rank": 1,
       "name": "George Ghobrial",
       "points": 0,
       "buchholz": 0,
@@ -255,5 +263,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T15:59:12.606068+00:00"
+  "updatedAt": "2026-12-05T15:59:45.584066+00:00"
 }
