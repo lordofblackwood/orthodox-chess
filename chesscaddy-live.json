@@ -135,6 +135,14 @@
     },
     {
       "rank": 1,
+      "name": "Othon Pagounes",
+      "points": 0,
+      "buchholz": 0,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 0
+    },
+    {
+      "rank": 1,
       "name": "Philip Gaetano",
       "points": 0,
       "buchholz": 0,
@@ -199,5 +207,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T15:34:57.959146+00:00"
+  "updatedAt": "2026-12-05T15:43:57.978258+00:00"
 }
