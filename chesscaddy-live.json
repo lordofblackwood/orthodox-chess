@@ -15,6 +15,14 @@
     },
     {
       "rank": 1,
+      "name": "Antony Milika",
+      "points": 0,
+      "buchholz": 0,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 0
+    },
+    {
+      "rank": 1,
       "name": "Matthew Beshay",
       "points": 0,
       "buchholz": 0,
@@ -55,5 +63,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T15:14:31.432247+00:00"
+  "updatedAt": "2026-12-05T15:17:19.048696+00:00"
 }
