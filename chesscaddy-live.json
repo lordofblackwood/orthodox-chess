@@ -39,6 +39,14 @@
     },
     {
       "rank": 1,
+      "name": "Jimmy Bundy",
+      "points": 0,
+      "buchholz": 0,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 0
+    },
+    {
+      "rank": 1,
       "name": "Jonathan Mikhail",
       "points": 0,
       "buchholz": 0,
@@ -135,5 +143,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T15:24:49.629834+00:00"
+  "updatedAt": "2026-12-05T15:25:01.773763+00:00"
 }
