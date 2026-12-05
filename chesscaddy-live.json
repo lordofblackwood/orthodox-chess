@@ -103,6 +103,14 @@
     },
     {
       "rank": 1,
+      "name": "Mina M Girgis",
+      "points": 0,
+      "buchholz": 0,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 0
+    },
+    {
+      "rank": 1,
       "name": "Nashaat Seifin",
       "points": 0,
       "buchholz": 0,
@@ -191,5 +199,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T15:33:40.327738+00:00"
+  "updatedAt": "2026-12-05T15:34:34.057416+00:00"
 }
