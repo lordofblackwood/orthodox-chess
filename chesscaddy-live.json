@@ -3,7 +3,109 @@
   "source": "chess-caddy-published",
   "sourceUrl": "https://chesscaddy.com/t/577uy4rb",
   "tournamentName": "New England Pan-Orthodox Chess Tournament",
-  "rounds": [],
+  "rounds": [
+    {
+      "number": 1,
+      "games": [
+        {
+          "board": 1,
+          "white": "Mica Khalil",
+          "black": "Jimmy Bundy",
+          "result": "Pending"
+        },
+        {
+          "board": 2,
+          "white": "Sofia Vainikos",
+          "black": "Angelos Boules",
+          "result": "Pending"
+        },
+        {
+          "board": 3,
+          "white": "Sameh Tawfik",
+          "black": "Nicholas Roumas",
+          "result": "Pending"
+        },
+        {
+          "board": 4,
+          "white": "Sebastian Van Blarcom",
+          "black": "Youhanna Bebawy",
+          "result": "Pending"
+        },
+        {
+          "board": 5,
+          "white": "Matthew Beshay",
+          "black": "Raphy Morcos",
+          "result": "Pending"
+        },
+        {
+          "board": 6,
+          "white": "Mena Mesiha",
+          "black": "Mina Girgis",
+          "result": "Pending"
+        },
+        {
+          "board": 7,
+          "white": "Antony Milika",
+          "black": "Nashaat Seifin",
+          "result": "Pending"
+        },
+        {
+          "board": 8,
+          "white": "Mina M Girgis",
+          "black": "Giovanni Milita",
+          "result": "Pending"
+        },
+        {
+          "board": 9,
+          "white": "Philip Gaetano",
+          "black": "Othon Pagounes",
+          "result": "Pending"
+        },
+        {
+          "board": 10,
+          "white": "Scott Nicholas",
+          "black": "Solomey Alemseged",
+          "result": "Pending"
+        },
+        {
+          "board": 11,
+          "white": "Nathaniel Nichols",
+          "black": "George Ghobrial",
+          "result": "Pending"
+        },
+        {
+          "board": 12,
+          "white": "Wael Ghobrial",
+          "black": "Luke Antony",
+          "result": "Pending"
+        },
+        {
+          "board": 13,
+          "white": "Josiah Saadallah",
+          "black": "AJ",
+          "result": "Pending"
+        },
+        {
+          "board": 14,
+          "white": "Mark Khalil",
+          "black": "Yasser Boules",
+          "result": "Pending"
+        },
+        {
+          "board": 15,
+          "white": "Aristotle Vainikos",
+          "black": "Mina Megalaa",
+          "result": "Pending"
+        },
+        {
+          "board": 16,
+          "white": "Felix Kaddis",
+          "black": "Jonathan Mikhail",
+          "result": "Pending"
+        }
+      ]
+    }
+  ],
   "standings": [
     {
       "rank": 1,
@@ -263,5 +365,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T15:59:45.584066+00:00"
+  "updatedAt": "2026-12-05T16:00:49.912262+00:00"
 }
