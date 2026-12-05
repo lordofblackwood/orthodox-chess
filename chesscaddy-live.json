@@ -207,6 +207,14 @@
     },
     {
       "rank": 1,
+      "name": "Wael Ghobrial",
+      "points": 0,
+      "buchholz": 0,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 0
+    },
+    {
+      "rank": 1,
       "name": "Yasser Boules",
       "points": 0,
       "buchholz": 0,
@@ -223,5 +231,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T15:56:06.632155+00:00"
+  "updatedAt": "2026-12-05T15:56:18.807716+00:00"
 }
