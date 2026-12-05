@@ -31,6 +31,14 @@
     },
     {
       "rank": 1,
+      "name": "George Ghobrial",
+      "points": 0,
+      "buchholz": 0,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 0
+    },
+    {
+      "rank": 1,
       "name": "Giovanni Milita",
       "points": 0,
       "buchholz": 0,
@@ -215,5 +223,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T15:50:24.043767+00:00"
+  "updatedAt": "2026-12-05T15:56:06.632155+00:00"
 }
