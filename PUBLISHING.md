@@ -8,7 +8,7 @@ The player website reads the repository's public `tournament.json` every 15 seco
 4. Commit only `tournament.json` (not the raw backup): `git add tournament.json && git commit -m "Publish tournament update" && git push`. Alternatively edit that file in GitHub and commit to main.
 5. Verify both Live pairings and Standings on the public site. The site follows the latest published round unless the viewer selects a previous round.
 
-Room mapping is an object keyed by board number, e.g. `{"1":"Upper Room","2":"Upper Room","3":"Room 101"}`. Configure the actual numbers before play. Unmapped boards display Room TBA.
+For a manual snapshot, publish physical board numbers. The guide places boards 1–6 in Room 1, boards 7–10 in Room 2, and boards 11–16 in Room 3. An explicit room in the game or the board-to-room mapping overrides that default.
 
 Public snapshot format (illustrative, do not publish these sample players):
 
@@ -16,7 +16,7 @@ Public snapshot format (illustrative, do not publish these sample players):
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-05T16:00:00Z",
-  "rooms": {"1":"Upper Room"},
+  "rooms": {"1":"Room 1"},
   "rounds": [
     {"number":1,"games":[{"board":1,"white":"Player A","black":"Player B","result":"Pending"}]}
   ],

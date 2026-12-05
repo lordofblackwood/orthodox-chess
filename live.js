@@ -47,7 +47,7 @@ function updateEventViews() {
  const latest = snapshot?.rounds.at(-1);
  const usesRoomPlan = ['chess-caddy', 'chess-caddy-published'].includes(snapshot?.source);
  const games = latest ? (usesRoomPlan ? assignRooms(latest.games).games : latest.games.map(game => ({
-  ...game, physicalBoard: game.board, room: game.room || snapshot.rooms?.[game.board]
+  ...game, physicalBoard: game.board, room: publishedRoom(game)
  }))) : [];
  window.EventDay?.update(snapshot, latest, games, times, savedNotice());
 }
@@ -69,35 +69,78 @@ function render(){
 }
 // Physical board layout. Chess Caddy board numbers are never changed.
 const roomPlan=[
- {room:'Room 1',boards:[1,2,3,4,5],proctor:'Angelos Boules',id:'mx51m5h160mw',aliases:['Angelos Boules']},
- {room:'Room 2',boards:[6,7,8,9,10],proctor:'Othon Pagounes',id:'mx51m5h10ylh',aliases:['Othon Pagounes']},
- {room:'Room 3',boards:[11,12,13,14,15],proctor:'Mica Khalil',id:'mx51m5h101ue',aliases:['Mica Khalil','Michael Khalil']}
+ {room:'Room 1',boards:[1,2,3,4,5,6],proctor:'Angelos Boules',id:'mx51m5h160mw',aliases:['Angelos Boules']},
+ {room:'Room 2',boards:[7,8,9,10],proctor:'Othon Pagounes',id:'mx51m5h10ylh',aliases:['Othon Pagounes']},
+ {room:'Room 3',boards:[11,12,13,14,15,16],proctor:'Mica Khalil',id:'mx51m5h101ue',aliases:['Mica Khalil','Michael Khalil']}
 ];
 const matchName=s=>String(s||'').trim().replace(/\s+/g,' ').toLowerCase();
-function assignRooms(games){
- const playing=games.filter(g=>g.board!=null).sort((a,b)=>Number(a.board)-Number(b.board));
- const byes=games.filter(g=>g.board==null);
- const assigns=new Map(), occupied=new Set(), coverage=[];
- const matches=(g,p)=>g.whiteId===p.id||g.blackId===p.id||[g.white,g.black].some(n=>p.aliases.some(a=>matchName(a)===matchName(n)));
- // Assign each proctor's entire game to the first board in their designated room.
- for(const room of roomPlan){
-  const game=playing.find(g=>matches(g,room));
-  if(game&&!assigns.has(game)){
-   const physicalBoard=room.boards[0];assigns.set(game,{physicalBoard,room:room.room});occupied.add(physicalBoard);
-   coverage.push({room:room.room,proctor:room.proctor,kind:'playing'});
-  }else if(!game&&byes.some(g=>matches(g,room))){
-   coverage.push({room:room.room,proctor:room.proctor,kind:'bye'});
-  }else{
-   coverage.push({room:room.room,proctor:null,kind:'uncovered'});
+const reliefProctor = 'Philip Gaetano';
+
+function publishedRoom(game) {
+ return game.room || snapshot?.rooms?.[game.board] ||
+  roomPlan.find(room => room.boards.includes(Number(game.board)))?.room;
+}
+
+function assignRooms(games) {
+ const playing = games.filter(game => game.board != null).sort((a, b) => Number(a.board) - Number(b.board));
+ const byes = games.filter(game => game.board == null);
+ const seats = new Map(), coverage = new Map();
+ const hasName = (game, name) => [game.white, game.black].some(player => matchName(player) === matchName(name));
+ const matches = (game, room) => game.whiteId === room.id || game.blackId === room.id ||
+  room.aliases.some(name => hasName(game, name));
+ const firstSeat = room => ({physicalBoard: room.boards[0], room: room.room});
+ let reliefRoom;
+
+ for (const room of roomPlan) {
+  const game = playing.find(game => matches(game, room));
+  if (game && seats.has(game)) {
+   // Two regular proctors share a game in the first one's room.
+   reliefRoom = room;
+  } else if (game) {
+   seats.set(game, firstSeat(room));
+   coverage.set(room, room.proctor);
+  } else if (byes.some(bye => matches(bye, room))) {
+   coverage.set(room, room.proctor + ' (bye)');
   }
  }
- // One non-playing backup covers the first unstaffed room; flag any further gap.
- const missing=coverage.filter(c=>c.kind==='uncovered');
- if(missing.length){missing[0].proctor='Backup proctor';missing[0].kind='backup'}
- const available=roomPlan.flatMap(r=>r.boards.filter(b=>!occupied.has(b)).map(physicalBoard=>({physicalBoard,room:r.room})));
- for(const game of playing)if(!assigns.has(game))assigns.set(game,available.shift()||{physicalBoard:null,room:'Ask organizer'});
- const assigned=playing.map(g=>({...g,...assigns.get(g)})).sort((a,b)=>(a.physicalBoard??Infinity)-(b.physicalBoard??Infinity)||Number(a.board)-Number(b.board));
- return {games:[...assigned,...byes],coverage,overflow:assigned.some(g=>g.physicalBoard==null)};
+
+ if (reliefRoom) {
+  const game = playing.find(game => hasName(game, reliefProctor));
+  if (game) {
+   // If Philip faces the third proctor, both must move together.
+   const opponentRoom = roomPlan.find(room => matches(game, room));
+   if (opponentRoom) coverage.delete(opponentRoom);
+   seats.set(game, firstSeat(reliefRoom));
+  }
+  coverage.set(reliefRoom, reliefProctor);
+ }
+
+ const occupied = new Set([...seats.values()].map(seat => seat.physicalBoard));
+ const available = roomPlan.flatMap(room => room.boards.filter(board => !occupied.has(board))
+  .map(physicalBoard => ({physicalBoard, room: room.room})));
+ for (const game of playing) {
+  if (!seats.has(game)) seats.set(game, available.shift() || {physicalBoard: null, room: 'Ask organizer'});
+ }
+ const assigned = playing.map(game => ({...game, ...seats.get(game)}))
+  .sort((a, b) => (a.physicalBoard ?? Infinity) - (b.physicalBoard ?? Infinity) || Number(a.board) - Number(b.board));
+ return {games: [...assigned, ...byes], coverage, overflow: assigned.some(game => game.physicalBoard == null)};
+}
+
+function renderRoomCoverage(plan) {
+ const list = $('coverage-list');
+ list.replaceChildren();
+ $('coverage-heading').textContent = plan ? 'Rooms and proctors for this round' : 'Rooms and usual proctors';
+ for (const room of roomPlan) {
+  const item = document.createElement('li');
+  const proctor = plan ? plan.coverage.get(room) || 'Proctor needed · ask an organizer' : room.proctor;
+  item.textContent = room.room + ' · Boards ' + room.boards[0] + '–' + room.boards.at(-1) + ' · ' + proctor;
+  list.append(item);
+ }
+ if (plan?.overflow) {
+  const item = document.createElement('li');
+  item.textContent = 'More games than assigned boards. Contact the organizer.';
+  list.append(item);
+ }
 }
 function setLookupMessage(element, message) {
  element.hidden = !message;
@@ -154,7 +197,7 @@ function renderGame(tbody, game, usesPhysicalBoards) {
  tr.className = 'game-row';
  const place = tr.insertCell();
  const board = usesPhysicalBoards ? game.physicalBoard : game.board;
- const room = game.room || snapshot.rooms?.[game.board] || 'Room TBA';
+ const room = publishedRoom(game) || 'Room TBA';
  textPart(place, 'pairing-place', board == null ? 'Ask an organizer for your board' : 'Board ' + board);
  const detail = [];
  if (board != null) detail.push(room);
@@ -171,26 +214,12 @@ function renderPairings() {
  const round = snapshot?.rounds.find(r => String(r.number) === $('round-select').value);
  const tbody = $('pairing-rows');
  tbody.replaceChildren();
+ const plan = round?.games.length && ['chess-caddy','chess-caddy-published'].includes(snapshot.source) ? assignRooms(round.games) : null;
+ renderRoomCoverage(plan);
  if (!round) return;
  const time = times[Number(round.number) - 1];
  $('round-time').textContent = time ? 'Starts ' + time[0] + ' · Forfeit at ' + time[1] + ' ET' : 'See organizer for start time.';
  const query = matchName($('player-search').value);
- const plan = ['chess-caddy','chess-caddy-published'].includes(snapshot.source) ? assignRooms(round.games) : null;
- $('room-coverage').hidden = !plan;
- if (plan) {
-  const list = $('coverage-list');
-  list.replaceChildren();
-  for (const coverage of plan.coverage) {
-   const item = document.createElement('li');
-   item.textContent = coverage.room + ' · ' + (coverage.proctor || 'No proctor assigned') + (coverage.kind === 'bye' ? ' (bye)' : '');
-   list.append(item);
-  }
-  if (plan.overflow) {
-   const item = document.createElement('li');
-   item.textContent = 'More games than assigned boards. Contact the organizer.';
-   list.append(item);
-  }
- }
  for (const game of plan?.games || round.games) {
   if ([game.white, game.black].some(name => matchName(name).includes(query))) renderGame(tbody, game, Boolean(plan));
  }
@@ -461,6 +490,7 @@ function poll(){
  if(!document.hidden)refresh();
  setTimeout(poll,relayConfigured?8000:5000);
 }
+renderRoomCoverage(null);
 if (navigator.onLine === false) showLastCopy();
 poll();
 window.addEventListener('online', reconnect);
