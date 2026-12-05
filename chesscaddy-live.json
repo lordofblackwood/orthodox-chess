@@ -17,7 +17,7 @@
           "board": 2,
           "white": "Sofia Vainikos",
           "black": "Angelos Boules",
-          "result": "Pending"
+          "result": "0–1"
         },
         {
           "board": 3,
@@ -29,7 +29,7 @@
           "board": 4,
           "white": "Sebastian Van Blarcom",
           "black": "Youhanna Bebawy",
-          "result": "Pending"
+          "result": "0–1"
         },
         {
           "board": 5,
@@ -47,31 +47,31 @@
           "board": 7,
           "white": "Antony Milika",
           "black": "Nashaat Seifin",
-          "result": "Pending"
+          "result": "0–1"
         },
         {
           "board": 8,
           "white": "Mina M Girgis",
           "black": "Giovanni Milita",
-          "result": "Pending"
+          "result": "1–0"
         },
         {
           "board": 9,
           "white": "Philip Gaetano",
           "black": "Othon Pagounes",
-          "result": "Pending"
+          "result": "1–0"
         },
         {
           "board": 10,
           "white": "Scott Nicholas",
           "black": "Solomey Alemseged",
-          "result": "Pending"
+          "result": "1–0"
         },
         {
           "board": 11,
           "white": "Nathaniel Nichols",
           "black": "George Ghobrial",
-          "result": "Pending"
+          "result": "1–0"
         },
         {
           "board": 12,
@@ -101,6 +101,410 @@
           "board": 16,
           "white": "Felix Kaddis",
           "black": "Jonathan Mikhail",
+          "result": "0–1"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "games": [
+        {
+          "board": 1,
+          "white": "AJ",
+          "black": "Mina Megalaa",
+          "result": "0–1"
+        },
+        {
+          "board": 2,
+          "white": "Angelos Boules",
+          "black": "Nashaat Seifin",
+          "result": "½–½"
+        },
+        {
+          "board": 3,
+          "white": "Jimmy Bundy",
+          "black": "Nathaniel Nichols",
+          "result": "1–0"
+        },
+        {
+          "board": 4,
+          "white": "Jonathan Mikhail",
+          "black": "Philip Gaetano",
+          "result": "0–1"
+        },
+        {
+          "board": 5,
+          "white": "Luke Antony",
+          "black": "Sameh Tawfik",
+          "result": "0–1"
+        },
+        {
+          "board": 6,
+          "white": "Matthew Beshay",
+          "black": "Scott Nicholas",
+          "result": "1–0"
+        },
+        {
+          "board": 7,
+          "white": "Yasser Boules",
+          "black": "Mena Mesiha",
+          "result": "0–1"
+        },
+        {
+          "board": 8,
+          "white": "Youhanna Bebawy",
+          "black": "Mina M Girgis",
+          "result": "0–1"
+        },
+        {
+          "board": 9,
+          "white": "Mina Girgis",
+          "black": "Antony Milika",
+          "result": "1–0"
+        },
+        {
+          "board": 10,
+          "white": "Nicholas Roumas",
+          "black": "Aristotle Vainikos",
+          "result": "1–0"
+        },
+        {
+          "board": 11,
+          "white": "Othon Pagounes",
+          "black": "Felix Kaddis",
+          "result": "0–1"
+        },
+        {
+          "board": 12,
+          "white": "George Ghobrial",
+          "black": "Raphy Morcos",
+          "result": "0–1"
+        },
+        {
+          "board": 13,
+          "white": "Giovanni Milita",
+          "black": "Sebastian Van Blarcom",
+          "result": "0–1"
+        },
+        {
+          "board": 14,
+          "white": "Josiah Saadallah",
+          "black": "Sofia Vainikos",
+          "result": "1–0"
+        },
+        {
+          "board": 15,
+          "white": "Solomey Alemseged",
+          "black": "Mark Khalil",
+          "result": "0–1"
+        },
+        {
+          "board": 16,
+          "white": "Mica Khalil",
+          "black": "Wael Ghobrial",
+          "result": "1–0"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "games": [
+        {
+          "board": 1,
+          "white": "Sameh Tawfik",
+          "black": "Jimmy Bundy",
+          "result": "1–0"
+        },
+        {
+          "board": 2,
+          "white": "Mina M Girgis",
+          "black": "Matthew Beshay",
+          "result": "0–1"
+        },
+        {
+          "board": 3,
+          "white": "Mina Megalaa",
+          "black": "Mena Mesiha",
+          "result": "0–1"
+        },
+        {
+          "board": 4,
+          "white": "Philip Gaetano",
+          "black": "Angelos Boules",
+          "result": "1–0"
+        },
+        {
+          "board": 5,
+          "white": "Nashaat Seifin",
+          "black": "AJ",
+          "result": "1–0"
+        },
+        {
+          "board": 6,
+          "white": "Jonathan Mikhail",
+          "black": "Nicholas Roumas",
+          "result": "0–1"
+        },
+        {
+          "board": 7,
+          "white": "Raphy Morcos",
+          "black": "Yasser Boules",
+          "result": "0–1"
+        },
+        {
+          "board": 8,
+          "white": "Scott Nicholas",
+          "black": "Youhanna Bebawy",
+          "result": "1–0"
+        },
+        {
+          "board": 9,
+          "white": "Felix Kaddis",
+          "black": "Luke Antony",
+          "result": "1–0"
+        },
+        {
+          "board": 10,
+          "white": "Mica Khalil",
+          "black": "Josiah Saadallah",
+          "result": "1–0"
+        },
+        {
+          "board": 11,
+          "white": "Mark Khalil",
+          "black": "Mina Girgis",
+          "result": "0–1"
+        },
+        {
+          "board": 12,
+          "white": "Nathaniel Nichols",
+          "black": "Sebastian Van Blarcom",
+          "result": "0–1"
+        },
+        {
+          "board": 13,
+          "white": "Aristotle Vainikos",
+          "black": "Sofia Vainikos",
+          "result": "1–0"
+        },
+        {
+          "board": 14,
+          "white": "Giovanni Milita",
+          "black": "George Ghobrial",
+          "result": "0–1"
+        },
+        {
+          "board": 15,
+          "white": "Othon Pagounes",
+          "black": "Solomey Alemseged",
+          "result": "1–0"
+        },
+        {
+          "board": 16,
+          "white": "Antony Milika",
+          "black": "Wael Ghobrial",
+          "result": "0–1"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "games": [
+        {
+          "board": 1,
+          "white": "Mena Mesiha",
+          "black": "Sameh Tawfik",
+          "result": "1–0"
+        },
+        {
+          "board": 2,
+          "white": "Matthew Beshay",
+          "black": "Philip Gaetano",
+          "result": "0–1"
+        },
+        {
+          "board": 3,
+          "white": "Jimmy Bundy",
+          "black": "Nashaat Seifin",
+          "result": "1–0"
+        },
+        {
+          "board": 4,
+          "white": "Mina Girgis",
+          "black": "Mina Megalaa",
+          "result": "1–0"
+        },
+        {
+          "board": 5,
+          "white": "Nicholas Roumas",
+          "black": "Mina M Girgis",
+          "result": "1–0"
+        },
+        {
+          "board": 6,
+          "white": "Yasser Boules",
+          "black": "Scott Nicholas",
+          "result": "0–1"
+        },
+        {
+          "board": 7,
+          "white": "Felix Kaddis",
+          "black": "Mica Khalil",
+          "result": "0–1"
+        },
+        {
+          "board": 8,
+          "white": "Sebastian Van Blarcom",
+          "black": "Angelos Boules",
+          "result": "0–1"
+        },
+        {
+          "board": 9,
+          "white": "Jonathan Mikhail",
+          "black": "Othon Pagounes",
+          "result": "0–1"
+        },
+        {
+          "board": 10,
+          "white": "Luke Antony",
+          "black": "Aristotle Vainikos",
+          "result": "1–0"
+        },
+        {
+          "board": 11,
+          "white": "Raphy Morcos",
+          "black": "Mark Khalil",
+          "result": "0–1"
+        },
+        {
+          "board": 12,
+          "white": "Youhanna Bebawy",
+          "black": "Josiah Saadallah",
+          "result": "1–0"
+        },
+        {
+          "board": 13,
+          "white": "AJ",
+          "black": "Wael Ghobrial",
+          "result": "0–1"
+        },
+        {
+          "board": 14,
+          "white": "Nathaniel Nichols",
+          "black": "Antony Milika",
+          "result": "1–0"
+        },
+        {
+          "board": 15,
+          "white": "George Ghobrial",
+          "black": "Solomey Alemseged",
+          "result": "0–1"
+        },
+        {
+          "board": 16,
+          "white": "Sofia Vainikos",
+          "black": "Giovanni Milita",
+          "result": "0–1"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "games": [
+        {
+          "board": 1,
+          "white": "Philip Gaetano",
+          "black": "Mena Mesiha",
+          "result": "Pending"
+        },
+        {
+          "board": 2,
+          "white": "Sameh Tawfik",
+          "black": "Mica Khalil",
+          "result": "Pending"
+        },
+        {
+          "board": 3,
+          "white": "Jimmy Bundy",
+          "black": "Mina Girgis",
+          "result": "Pending"
+        },
+        {
+          "board": 4,
+          "white": "Nicholas Roumas",
+          "black": "Matthew Beshay",
+          "result": "Pending"
+        },
+        {
+          "board": 5,
+          "white": "Angelos Boules",
+          "black": "Scott Nicholas",
+          "result": "Pending"
+        },
+        {
+          "board": 6,
+          "white": "Nashaat Seifin",
+          "black": "Yasser Boules",
+          "result": "Pending"
+        },
+        {
+          "board": 7,
+          "white": "Mina M Girgis",
+          "black": "Othon Pagounes",
+          "result": "Pending"
+        },
+        {
+          "board": 8,
+          "white": "Mina Megalaa",
+          "black": "Sebastian Van Blarcom",
+          "result": "Pending"
+        },
+        {
+          "board": 9,
+          "white": "Mark Khalil",
+          "black": "Felix Kaddis",
+          "result": "Pending"
+        },
+        {
+          "board": 10,
+          "white": "Luke Antony",
+          "black": "Nathaniel Nichols",
+          "result": "Pending"
+        },
+        {
+          "board": 11,
+          "white": "Wael Ghobrial",
+          "black": "Youhanna Bebawy",
+          "result": "Pending"
+        },
+        {
+          "board": 12,
+          "white": "Aristotle Vainikos",
+          "black": "Jonathan Mikhail",
+          "result": "Pending"
+        },
+        {
+          "board": 13,
+          "white": "Josiah Saadallah",
+          "black": "Raphy Morcos",
+          "result": "Pending"
+        },
+        {
+          "board": 14,
+          "white": "Solomey Alemseged",
+          "black": "AJ",
+          "result": "Pending"
+        },
+        {
+          "board": 15,
+          "white": "George Ghobrial",
+          "black": "Sofia Vainikos",
+          "result": "Pending"
+        },
+        {
+          "board": 16,
+          "white": "Giovanni Milita",
+          "black": "Antony Milika",
           "result": "Pending"
         }
       ]
@@ -109,261 +513,261 @@
   "standings": [
     {
       "rank": 1,
-      "name": "AJ",
-      "points": 1,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 1,
-      "name": "Jimmy Bundy",
-      "points": 1,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 1,
-      "name": "Luke Antony",
-      "points": 1,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 1,
-      "name": "Matthew Beshay",
-      "points": 1,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 1,
       "name": "Mena Mesiha",
-      "points": 1,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
+      "points": 4,
+      "buchholz": 10,
+      "sonnebornBerger": 10,
+      "buchholzCut1": 8
     },
     {
-      "rank": 1,
-      "name": "Mina Megalaa",
-      "points": 1,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
+      "rank": 2,
+      "name": "Philip Gaetano",
+      "points": 4,
+      "buchholz": 8.5,
+      "sonnebornBerger": 8.5,
+      "buchholzCut1": 7.5
     },
     {
-      "rank": 1,
+      "rank": 3,
       "name": "Sameh Tawfik",
-      "points": 1,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
+      "points": 3,
+      "buchholz": 12,
+      "sonnebornBerger": 8,
+      "buchholzCut1": 10
     },
     {
-      "rank": 1,
-      "name": "Yasser Boules",
-      "points": 1,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
+      "rank": 4,
+      "name": "Jimmy Bundy",
+      "points": 3,
+      "buchholz": 10.5,
+      "sonnebornBerger": 7.5,
+      "buchholzCut1": 8.5
     },
     {
-      "rank": 9,
-      "name": "Aristotle Vainikos",
-      "points": 0,
-      "buchholz": 1,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
+      "rank": 5,
+      "name": "Matthew Beshay",
+      "points": 3,
+      "buchholz": 10,
+      "sonnebornBerger": 6,
+      "buchholzCut1": 9
     },
     {
-      "rank": 9,
-      "name": "Josiah Saadallah",
-      "points": 0,
-      "buchholz": 1,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 9,
-      "name": "Mark Khalil",
-      "points": 0,
-      "buchholz": 1,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 9,
-      "name": "Mica Khalil",
-      "points": 0,
-      "buchholz": 1,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 9,
+      "rank": 6,
       "name": "Mina Girgis",
-      "points": 0,
-      "buchholz": 1,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
+      "points": 3,
+      "buchholz": 8,
+      "sonnebornBerger": 4,
+      "buchholzCut1": 8
+    },
+    {
+      "rank": 7,
+      "name": "Scott Nicholas",
+      "points": 3,
+      "buchholz": 8,
+      "sonnebornBerger": 5,
+      "buchholzCut1": 7
+    },
+    {
+      "rank": 8,
+      "name": "Mica Khalil",
+      "points": 3,
+      "buchholz": 8,
+      "sonnebornBerger": 5,
+      "buchholzCut1": 7
     },
     {
       "rank": 9,
       "name": "Nicholas Roumas",
-      "points": 0,
-      "buchholz": 1,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
+      "points": 3,
+      "buchholz": 7,
+      "sonnebornBerger": 4,
+      "buchholzCut1": 6
     },
     {
-      "rank": 9,
-      "name": "Raphy Morcos",
-      "points": 0,
-      "buchholz": 1,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 9,
-      "name": "Wael Ghobrial",
-      "points": 0,
-      "buchholz": 1,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 17,
+      "rank": 10,
       "name": "Angelos Boules",
-      "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
+      "points": 2.5,
+      "buchholz": 8.5,
+      "sonnebornBerger": 3.25,
+      "buchholzCut1": 8.5
     },
     {
-      "rank": 17,
+      "rank": 11,
+      "name": "Nashaat Seifin",
+      "points": 2.5,
+      "buchholz": 6.5,
+      "sonnebornBerger": 2.25,
+      "buchholzCut1": 6.5
+    },
+    {
+      "rank": 12,
+      "name": "Yasser Boules",
+      "points": 2,
+      "buchholz": 10,
+      "sonnebornBerger": 3,
+      "buchholzCut1": 9
+    },
+    {
+      "rank": 13,
+      "name": "Mina M Girgis",
+      "points": 2,
+      "buchholz": 9,
+      "sonnebornBerger": 3,
+      "buchholzCut1": 8
+    },
+    {
+      "rank": 14,
+      "name": "Mina Megalaa",
+      "points": 2,
+      "buchholz": 9,
+      "sonnebornBerger": 2,
+      "buchholzCut1": 8
+    },
+    {
+      "rank": 15,
+      "name": "Felix Kaddis",
+      "points": 2,
+      "buchholz": 8,
+      "sonnebornBerger": 4,
+      "buchholzCut1": 7
+    },
+    {
+      "rank": 16,
+      "name": "Luke Antony",
+      "points": 2,
+      "buchholz": 8,
+      "sonnebornBerger": 3,
+      "buchholzCut1": 7
+    },
+    {
+      "rank": 16,
+      "name": "Youhanna Bebawy",
+      "points": 2,
+      "buchholz": 8,
+      "sonnebornBerger": 3,
+      "buchholzCut1": 7
+    },
+    {
+      "rank": 18,
+      "name": "Othon Pagounes",
+      "points": 2,
+      "buchholz": 8,
+      "sonnebornBerger": 2,
+      "buchholzCut1": 7
+    },
+    {
+      "rank": 19,
+      "name": "Sebastian Van Blarcom",
+      "points": 2,
+      "buchholz": 7.5,
+      "sonnebornBerger": 3.0,
+      "buchholzCut1": 6.5
+    },
+    {
+      "rank": 20,
+      "name": "Mark Khalil",
+      "points": 2,
+      "buchholz": 7,
+      "sonnebornBerger": 2,
+      "buchholzCut1": 6
+    },
+    {
+      "rank": 21,
+      "name": "Nathaniel Nichols",
+      "points": 2,
+      "buchholz": 6,
+      "sonnebornBerger": 1,
+      "buchholzCut1": 6
+    },
+    {
+      "rank": 22,
+      "name": "Wael Ghobrial",
+      "points": 2,
+      "buchholz": 6,
+      "sonnebornBerger": 1,
+      "buchholzCut1": 6
+    },
+    {
+      "rank": 23,
+      "name": "Jonathan Mikhail",
+      "points": 1,
+      "buchholz": 11,
+      "sonnebornBerger": 2,
+      "buchholzCut1": 9
+    },
+    {
+      "rank": 24,
+      "name": "Raphy Morcos",
+      "points": 1,
+      "buchholz": 8,
+      "sonnebornBerger": 1,
+      "buchholzCut1": 7
+    },
+    {
+      "rank": 25,
+      "name": "Solomey Alemseged",
+      "points": 1,
+      "buchholz": 8,
+      "sonnebornBerger": 1,
+      "buchholzCut1": 7
+    },
+    {
+      "rank": 26,
+      "name": "AJ",
+      "points": 1,
+      "buchholz": 7.5,
+      "sonnebornBerger": 1.0,
+      "buchholzCut1": 6.5
+    },
+    {
+      "rank": 27,
+      "name": "Aristotle Vainikos",
+      "points": 1,
+      "buchholz": 7,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 7
+    },
+    {
+      "rank": 28,
+      "name": "Josiah Saadallah",
+      "points": 1,
+      "buchholz": 6,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 6
+    },
+    {
+      "rank": 29,
+      "name": "Giovanni Milita",
+      "points": 1,
+      "buchholz": 5,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 5
+    },
+    {
+      "rank": 30,
+      "name": "George Ghobrial",
+      "points": 1,
+      "buchholz": 5,
+      "sonnebornBerger": 1,
+      "buchholzCut1": 4
+    },
+    {
+      "rank": 31,
       "name": "Antony Milika",
       "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
+      "buchholz": 9.5,
+      "sonnebornBerger": 0.0,
+      "buchholzCut1": 7.5
     },
     {
-      "rank": 17,
-      "name": "Felix Kaddis",
-      "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 17,
-      "name": "George Ghobrial",
-      "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 17,
-      "name": "Giovanni Milita",
-      "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 17,
-      "name": "Jonathan Mikhail",
-      "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 17,
-      "name": "Mina M Girgis",
-      "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 17,
-      "name": "Nashaat Seifin",
-      "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 17,
-      "name": "Nathaniel Nichols",
-      "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 17,
-      "name": "Othon Pagounes",
-      "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 17,
-      "name": "Philip Gaetano",
-      "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 17,
-      "name": "Scott Nicholas",
-      "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 17,
-      "name": "Sebastian Van Blarcom",
-      "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 17,
+      "rank": 32,
       "name": "Sofia Vainikos",
       "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 17,
-      "name": "Solomey Alemseged",
-      "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
-    },
-    {
-      "rank": 17,
-      "name": "Youhanna Bebawy",
-      "points": 0,
-      "buchholz": 0,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 0
+      "buchholz": 5.5,
+      "sonnebornBerger": 0.0,
+      "buchholzCut1": 4.5
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T16:39:59.100896+00:00"
+  "updatedAt": "2026-12-05T18:56:27.189237+00:00"
 }
