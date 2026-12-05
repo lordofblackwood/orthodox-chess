@@ -23,6 +23,14 @@
     },
     {
       "rank": 1,
+      "name": "Aristotle Vainikos",
+      "points": 0,
+      "buchholz": 0,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 0
+    },
+    {
+      "rank": 1,
       "name": "Giovanni Milita",
       "points": 0,
       "buchholz": 0,
@@ -119,5 +127,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T15:23:30.629441+00:00"
+  "updatedAt": "2026-12-05T15:24:13.474353+00:00"
 }
