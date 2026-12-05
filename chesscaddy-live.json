@@ -31,6 +31,14 @@
     },
     {
       "rank": 1,
+      "name": "Josiah Saadallah",
+      "points": 0,
+      "buchholz": 0,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 0
+    },
+    {
+      "rank": 1,
       "name": "Luke Antony",
       "points": 0,
       "buchholz": 0,
@@ -103,5 +111,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T15:22:09.999887+00:00"
+  "updatedAt": "2026-12-05T15:22:22.307784+00:00"
 }
