@@ -451,19 +451,19 @@
           "board": 7,
           "white": "Mina M Girgis",
           "black": "Othon Pagounes",
-          "result": "Pending"
+          "result": "1–0"
         },
         {
           "board": 8,
           "white": "Mina Megalaa",
           "black": "Sebastian Van Blarcom",
-          "result": "Pending"
+          "result": "1–0"
         },
         {
           "board": 9,
           "white": "Mark Khalil",
           "black": "Felix Kaddis",
-          "result": "Pending"
+          "result": "1–0"
         },
         {
           "board": 10,
@@ -523,16 +523,16 @@
       "rank": 2,
       "name": "Matthew Beshay",
       "points": 4,
-      "buchholz": 13,
-      "sonnebornBerger": 9,
-      "buchholzCut1": 12
+      "buchholz": 14,
+      "sonnebornBerger": 10,
+      "buchholzCut1": 13
     },
     {
       "rank": 3,
       "name": "Mena Mesiha",
       "points": 4,
-      "buchholz": 11,
-      "sonnebornBerger": 11,
+      "buchholz": 12,
+      "sonnebornBerger": 12,
       "buchholzCut1": 9
     },
     {
@@ -561,6 +561,30 @@
     },
     {
       "rank": 7,
+      "name": "Mina Girgis",
+      "points": 3,
+      "buchholz": 14,
+      "sonnebornBerger": 6,
+      "buchholzCut1": 14
+    },
+    {
+      "rank": 8,
+      "name": "Yasser Boules",
+      "points": 3,
+      "buchholz": 13.5,
+      "sonnebornBerger": 6.5,
+      "buchholzCut1": 12.5
+    },
+    {
+      "rank": 9,
+      "name": "Mina M Girgis",
+      "points": 3,
+      "buchholz": 13,
+      "sonnebornBerger": 6,
+      "buchholzCut1": 12
+    },
+    {
+      "rank": 10,
       "name": "Sameh Tawfik",
       "points": 3,
       "buchholz": 13,
@@ -568,31 +592,31 @@
       "buchholzCut1": 11
     },
     {
-      "rank": 8,
-      "name": "Yasser Boules",
-      "points": 3,
-      "buchholz": 12.5,
-      "sonnebornBerger": 5.5,
-      "buchholzCut1": 11.5
-    },
-    {
-      "rank": 9,
-      "name": "Mina Girgis",
+      "rank": 11,
+      "name": "Nicholas Roumas",
       "points": 3,
       "buchholz": 12,
-      "sonnebornBerger": 4,
-      "buchholzCut1": 12
+      "sonnebornBerger": 5,
+      "buchholzCut1": 11
     },
     {
-      "rank": 10,
-      "name": "Nicholas Roumas",
+      "rank": 12,
+      "name": "Youhanna Bebawy",
+      "points": 3,
+      "buchholz": 11,
+      "sonnebornBerger": 5,
+      "buchholzCut1": 10
+    },
+    {
+      "rank": 13,
+      "name": "Mina Megalaa",
       "points": 3,
       "buchholz": 11,
       "sonnebornBerger": 4,
       "buchholzCut1": 10
     },
     {
-      "rank": 11,
+      "rank": 14,
       "name": "Nathaniel Nichols",
       "points": 3,
       "buchholz": 10,
@@ -600,15 +624,15 @@
       "buchholzCut1": 10
     },
     {
-      "rank": 12,
-      "name": "Youhanna Bebawy",
+      "rank": 15,
+      "name": "Mark Khalil",
       "points": 3,
       "buchholz": 10,
-      "sonnebornBerger": 5,
+      "sonnebornBerger": 4,
       "buchholzCut1": 9
     },
     {
-      "rank": 13,
+      "rank": 16,
       "name": "Mica Khalil",
       "points": 3,
       "buchholz": 9,
@@ -616,7 +640,7 @@
       "buchholzCut1": 8
     },
     {
-      "rank": 14,
+      "rank": 17,
       "name": "Nashaat Seifin",
       "points": 2.5,
       "buchholz": 11.5,
@@ -624,7 +648,23 @@
       "buchholzCut1": 11.5
     },
     {
-      "rank": 15,
+      "rank": 18,
+      "name": "Sebastian Van Blarcom",
+      "points": 2,
+      "buchholz": 13.5,
+      "sonnebornBerger": 4.0,
+      "buchholzCut1": 12.5
+    },
+    {
+      "rank": 19,
+      "name": "Felix Kaddis",
+      "points": 2,
+      "buchholz": 11,
+      "sonnebornBerger": 4,
+      "buchholzCut1": 10
+    },
+    {
+      "rank": 20,
       "name": "Luke Antony",
       "points": 2,
       "buchholz": 11,
@@ -632,60 +672,20 @@
       "buchholzCut1": 10
     },
     {
-      "rank": 16,
-      "name": "Mina M Girgis",
+      "rank": 21,
+      "name": "Othon Pagounes",
       "points": 2,
       "buchholz": 11,
-      "sonnebornBerger": 4,
+      "sonnebornBerger": 2,
       "buchholzCut1": 10
     },
     {
-      "rank": 17,
-      "name": "Sebastian Van Blarcom",
-      "points": 2,
-      "buchholz": 10.5,
-      "sonnebornBerger": 4.0,
-      "buchholzCut1": 9.5
-    },
-    {
-      "rank": 18,
+      "rank": 22,
       "name": "Wael Ghobrial",
       "points": 2,
       "buchholz": 9,
       "sonnebornBerger": 1,
       "buchholzCut1": 9
-    },
-    {
-      "rank": 19,
-      "name": "Mina Megalaa",
-      "points": 2,
-      "buchholz": 9,
-      "sonnebornBerger": 2,
-      "buchholzCut1": 8
-    },
-    {
-      "rank": 20,
-      "name": "Felix Kaddis",
-      "points": 2,
-      "buchholz": 8,
-      "sonnebornBerger": 4,
-      "buchholzCut1": 7
-    },
-    {
-      "rank": 21,
-      "name": "Mark Khalil",
-      "points": 2,
-      "buchholz": 8,
-      "sonnebornBerger": 2,
-      "buchholzCut1": 7
-    },
-    {
-      "rank": 22,
-      "name": "Othon Pagounes",
-      "points": 2,
-      "buchholz": 8,
-      "sonnebornBerger": 2,
-      "buchholzCut1": 7
     },
     {
       "rank": 23,
@@ -697,15 +697,15 @@
     },
     {
       "rank": 24,
-      "name": "Jonathan Mikhail",
+      "name": "Raphy Morcos",
       "points": 1,
-      "buchholz": 11,
+      "buchholz": 12,
       "sonnebornBerger": 2,
-      "buchholzCut1": 9
+      "buchholzCut1": 10
     },
     {
       "rank": 25,
-      "name": "Raphy Morcos",
+      "name": "Jonathan Mikhail",
       "points": 1,
       "buchholz": 11,
       "sonnebornBerger": 2,
@@ -715,29 +715,29 @@
       "rank": 26,
       "name": "Solomey Alemseged",
       "points": 1,
-      "buchholz": 9,
+      "buchholz": 10,
       "sonnebornBerger": 2,
-      "buchholzCut1": 7
+      "buchholzCut1": 8
     },
     {
       "rank": 27,
       "name": "AJ",
       "points": 1,
-      "buchholz": 7.5,
+      "buchholz": 8.5,
       "sonnebornBerger": 1.0,
-      "buchholzCut1": 6.5
+      "buchholzCut1": 7.5
     },
     {
       "rank": 28,
-      "name": "Josiah Saadallah",
+      "name": "Aristotle Vainikos",
       "points": 1,
-      "buchholz": 7,
+      "buchholz": 8,
       "sonnebornBerger": 0,
-      "buchholzCut1": 7
+      "buchholzCut1": 8
     },
     {
       "rank": 29,
-      "name": "Aristotle Vainikos",
+      "name": "Josiah Saadallah",
       "points": 1,
       "buchholz": 7,
       "sonnebornBerger": 0,
@@ -747,9 +747,9 @@
       "rank": 30,
       "name": "Giovanni Milita",
       "points": 1,
-      "buchholz": 6,
+      "buchholz": 7,
       "sonnebornBerger": 0,
-      "buchholzCut1": 6
+      "buchholzCut1": 7
     },
     {
       "rank": 31,
@@ -769,5 +769,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T19:35:06.004463+00:00"
+  "updatedAt": "2026-12-05T19:35:18.163880+00:00"
 }
