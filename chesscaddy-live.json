@@ -487,7 +487,7 @@
           "board": 13,
           "white": "Josiah Saadallah",
           "black": "Raphy Morcos",
-          "result": "Pending"
+          "result": "½–½"
         },
         {
           "board": 14,
@@ -513,19 +513,19 @@
   "standings": [
     {
       "rank": 1,
+      "name": "Matthew Beshay",
+      "points": 4,
+      "buchholz": 14.5,
+      "sonnebornBerger": 10.5,
+      "buchholzCut1": 13.0
+    },
+    {
+      "rank": 2,
       "name": "Jimmy Bundy",
       "points": 4,
       "buchholz": 14.5,
       "sonnebornBerger": 11.5,
       "buchholzCut1": 12.0
-    },
-    {
-      "rank": 2,
-      "name": "Matthew Beshay",
-      "points": 4,
-      "buchholz": 14,
-      "sonnebornBerger": 10,
-      "buchholzCut1": 13
     },
     {
       "rank": 3,
@@ -571,8 +571,8 @@
       "rank": 8,
       "name": "Yasser Boules",
       "points": 3,
-      "buchholz": 13.5,
-      "sonnebornBerger": 6.5,
+      "buchholz": 14,
+      "sonnebornBerger": 7.0,
       "buchholzCut1": 12.5
     },
     {
@@ -611,17 +611,17 @@
       "rank": 13,
       "name": "Youhanna Bebawy",
       "points": 3,
-      "buchholz": 11,
-      "sonnebornBerger": 5,
-      "buchholzCut1": 10
+      "buchholz": 11.5,
+      "sonnebornBerger": 5.5,
+      "buchholzCut1": 10.0
     },
     {
       "rank": 14,
       "name": "Mark Khalil",
       "points": 3,
-      "buchholz": 11,
-      "sonnebornBerger": 5,
-      "buchholzCut1": 10
+      "buchholz": 11.5,
+      "sonnebornBerger": 5.5,
+      "buchholzCut1": 10.0
     },
     {
       "rank": 15,
@@ -635,9 +635,9 @@
       "rank": 16,
       "name": "Mica Khalil",
       "points": 3,
-      "buchholz": 9,
-      "sonnebornBerger": 5,
-      "buchholzCut1": 8
+      "buchholz": 9.5,
+      "sonnebornBerger": 5.5,
+      "buchholzCut1": 8.0
     },
     {
       "rank": 17,
@@ -707,12 +707,28 @@
       "rank": 25,
       "name": "George Ghobrial",
       "points": 2,
-      "buchholz": 7,
-      "sonnebornBerger": 1,
-      "buchholzCut1": 7
+      "buchholz": 7.5,
+      "sonnebornBerger": 1.0,
+      "buchholzCut1": 7.5
     },
     {
       "rank": 26,
+      "name": "Raphy Morcos",
+      "points": 1.5,
+      "buchholz": 13.5,
+      "sonnebornBerger": 2.75,
+      "buchholzCut1": 12.0
+    },
+    {
+      "rank": 27,
+      "name": "Josiah Saadallah",
+      "points": 1.5,
+      "buchholz": 8.5,
+      "sonnebornBerger": 0.75,
+      "buchholzCut1": 8.5
+    },
+    {
+      "rank": 28,
       "name": "Jonathan Mikhail",
       "points": 1,
       "buchholz": 13,
@@ -720,28 +736,12 @@
       "buchholzCut1": 11
     },
     {
-      "rank": 27,
-      "name": "Raphy Morcos",
-      "points": 1,
-      "buchholz": 12,
-      "sonnebornBerger": 2,
-      "buchholzCut1": 10
-    },
-    {
-      "rank": 28,
+      "rank": 29,
       "name": "AJ",
       "points": 1,
-      "buchholz": 10.5,
-      "sonnebornBerger": 1.0,
+      "buchholz": 11,
+      "sonnebornBerger": 1.5,
       "buchholzCut1": 9.5
-    },
-    {
-      "rank": 29,
-      "name": "Josiah Saadallah",
-      "points": 1,
-      "buchholz": 7,
-      "sonnebornBerger": 0,
-      "buchholzCut1": 7
     },
     {
       "rank": 30,
@@ -763,11 +763,11 @@
       "rank": 32,
       "name": "Sofia Vainikos",
       "points": 0,
-      "buchholz": 9.5,
+      "buchholz": 10,
       "sonnebornBerger": 0.0,
-      "buchholzCut1": 8.5
+      "buchholzCut1": 9.0
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T19:36:13.596074+00:00"
+  "updatedAt": "2026-12-05T19:36:25.808523+00:00"
 }
