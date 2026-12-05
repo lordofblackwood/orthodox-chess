@@ -135,6 +135,14 @@
     },
     {
       "rank": 1,
+      "name": "Mina Megalaa",
+      "points": 0,
+      "buchholz": 0,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 0
+    },
+    {
+      "rank": 1,
       "name": "Nashaat Seifin",
       "points": 0,
       "buchholz": 0,
@@ -247,5 +255,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T15:58:45.394658+00:00"
+  "updatedAt": "2026-12-05T15:59:12.606068+00:00"
 }
