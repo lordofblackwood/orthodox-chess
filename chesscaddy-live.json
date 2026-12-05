@@ -103,6 +103,14 @@
     },
     {
       "rank": 1,
+      "name": "Yasser Boules",
+      "points": 0,
+      "buchholz": 0,
+      "sonnebornBerger": 0,
+      "buchholzCut1": 0
+    },
+    {
+      "rank": 1,
       "name": "Youhanna Bebawy",
       "points": 0,
       "buchholz": 0,
@@ -111,5 +119,5 @@
     }
   ],
   "rooms": {},
-  "updatedAt": "2026-12-05T15:22:22.307784+00:00"
+  "updatedAt": "2026-12-05T15:23:30.629441+00:00"
 }
