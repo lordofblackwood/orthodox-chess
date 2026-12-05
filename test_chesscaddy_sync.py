@@ -22,6 +22,14 @@ class Tests(unittest.TestCase):
         self.assertEqual(a['sonnebornBerger'],.75)
         self.assertEqual(a['buchholzCut1'],1.5)
         self.assertEqual(s['rounds'][0]['games'][1]['result'],'0–1 (forfeit)')
+    def test_withdrawn_player_keeps_published_games(self):
+        history = round(1,board(1,'Ann Lee','Sam','1–0')) + round(2,board(1,'Sam','Ann Lee'))
+        players = [('<strong>Ann Lee</strong> <span class="badge grey">withdrew</span>',1,0),('Sam',0,1)]
+        snapshot = parse_publication(fixture(history,players,2),URL,expected_name=EVENT_NAME)
+        self.assertEqual(snapshot['standings'][0]['name'],'Ann Lee')
+        self.assertEqual([r['number'] for r in snapshot['rounds']],[1,2])
+        self.assertEqual(snapshot['rounds'][1]['games'][0]['black'],'Ann Lee')
+
     def test_incomplete_history(self):
         h=fixture(round(2,board(1,'A','B')),[('A',1,0),('B',0,1)],2)
         s=parse_publication(h,URL)

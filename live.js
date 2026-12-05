@@ -280,7 +280,9 @@ function publicText(node){
  return String(node?.textContent??'').trim().replace(/\s+/g,' ');
 }
 function publicName(node){
- return publicText(node).replace(/^[🥇🥈🥉🏅\s]+/u,'').trim();
+ const name = node.cloneNode(true);
+ for (const badge of name.querySelectorAll('.badge')) badge.remove();
+ return publicText(name).replace(/^[🥇🥈🥉🏅\s]+/u,'').trim();
 }
 function publicNumber(value){
  const cleaned=String(value).trim().replace('½','.5').replace(',','.');

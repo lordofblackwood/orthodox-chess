@@ -76,8 +76,16 @@ def clean(s):
     return " ".join(s.split())
 
 
-def player_name(s):
-    return clean(re.sub(r"^[🥇🥈🥉🏅\s]+", "", s))
+def player_name(node):
+    # Status badges such as "withdrew" are part of the cell, not the player's name.
+    def name_text(part):
+        if isinstance(part, str):
+            return part
+        if part.has_class("badge"):
+            return ""
+        return "".join(name_text(child) for child in part.children)
+
+    return clean(re.sub(r"^[🥇🥈🥉🏅\s]+", "", name_text(node)))
 
 
 def number(s):
@@ -150,8 +158,8 @@ def parse_publication(data, source_url, *, expected_name=None):
                 continue
             if len(cells)<4:
                 raise ValueError("Malformed standings row")
-            rank, name, pts, bh = (clean(n.text) for n in cells[:4])
-            standings.append({"rank":int(rank),"name":player_name(name),"points":number(pts),"buchholz":number(bh),"sonnebornBerger":None,"buchholzCut1":None})
+            rank, _, pts, bh = (clean(n.text) for n in cells[:4])
+            standings.append({"rank":int(rank),"name":player_name(cells[1]),"points":number(pts),"buchholz":number(bh),"sonnebornBerger":None,"buchholzCut1":None})
         break
     if not standings:
         raise ValueError("No published standings found")
@@ -177,7 +185,7 @@ def parse_publication(data, source_url, *, expected_name=None):
             board_num = clean(bn.text)
             if not board_num.isdigit():
                 raise ValueError("Invalid published board number")
-            white,black=player_name(w.text),player_name(b.text)
+            white,black=player_name(w),player_name(b)
             if not white or not black or white==black or white in played or black in played:
                 raise ValueError("Invalid or duplicate player in a round")
             if white not in points or black not in points:
